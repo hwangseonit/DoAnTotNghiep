@@ -1,0 +1,4 @@
+Ảnh dịch vụ trang web bệnh nhân.
+KHAM_DINH_DUONG.jpg - "Healthy Lentil Salad (Unsplash)", tác giả James Sutton, giấy phép CC0 (Wikimedia Commons). Ảnh thu nhỏ 1200px.
+GOI_KHAM_NHANH.jpg - Pexels, ảnh 5215016 (https://www.pexels.com/photo/5215016/), Pexels License (miễn phí dùng, không bắt buộc ghi nguồn). Cắt 4:3, 1200x900.
+Các ảnh còn lại: Pexels (xem local-dev/backup/FE-SERVICE-PHOTOS-*).

@@ -1,0 +1,33 @@
+# Docker Compose for AI Chatbot RAG System
+# Note: 'version' is obsolete in modern Docker Compose
+
+services:
+  ai-chatbot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-chatbot-rag-gemini
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - rag-gemini/.env
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+    volumes:
+      - ./rag-gemini/vector_db:/app/rag-gemini/vector_db
+      - ./indexed_documents:/app/indexed_documents
+      - ./medical_documents:/app/medical_documents
+    networks:
+      - ai-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+networks:
+  ai-network:
+    driver: bridge
+

@@ -1,0 +1,36 @@
+# MySQL 8.4 + Redis 7 cho moi truong chay thu tren may nguoi cham.
+# Lan dau khoi dong, MySQL tu nap database/schema.sql roi database/seed.sql vao co so du lieu "datn".
+# Chay:  docker compose up -d      Dung:  docker compose down      Xoa du lieu de nap lai:  docker compose down -v
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: nhom08-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: nhom08root
+      MYSQL_DATABASE: datn
+      MYSQL_USER: nhom08
+      MYSQL_PASSWORD: nhom08pass
+      TZ: Asia/Ho_Chi_Minh
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-pnhom08root"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7
+    container_name: nhom08-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+volumes:
+  mysql-data:

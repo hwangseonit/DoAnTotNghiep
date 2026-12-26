@@ -1,0 +1,2 @@
+﻿2026-11-15T21:34:10.688+07:00  WARN 31036 --- [.1-18080-exec-3] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 1062, SQLState: 23000
+2026-11-15T21:34:10.689+07:00 ERROR 31036 --- [.1-18080-exec-3] o.h.engine.jdbc.spi.SqlExceptionHelper   : Duplicate entry '3' for key 'phong_chat.UKcxbb5jjbeb161dx01tm5gs0mf'

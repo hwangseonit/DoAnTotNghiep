@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The INTERNET permission is required for development. Specifically,
+         the Flutter tool needs it to communicate with the running application
+         to allow setting breakpoints, to provide hot reload, etc.
+    -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- MOBILE-SYNC-1: CHỈ bản debug được gọi HTTP (backend local qua 10.0.2.2:18080 trên emulator).
+         Bản release không có thuộc tính này nên giữ mặc định của Android (chặn cleartext). -->
+    <application android:usesCleartextTraffic="true"/>
+</manifest>

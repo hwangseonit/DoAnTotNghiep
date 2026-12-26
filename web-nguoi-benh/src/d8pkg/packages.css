@@ -1,0 +1,539 @@
+/* Trang Gói Khám: cùng khung với trang Dịch vụ y tế và Đội ngũ Bác sĩ (banner, thanh tìm kiếm, nền xanh cuộn, lưới ô viền mảnh nền trắng,
+   rê chuột ô đổi sang xanh lá). Các lớp .services .row.gy-4, .service-card-modern, .service-card-image, .service-card-title dùng chung từ
+   main.css; phần dưới chỉ thêm những thứ riêng của gói: nhãn trạng thái, giá và nút đặt lịch. */
+/* Thẻ Dịch vụ y tế là ô vuông (main.css); thẻ gói có thêm giá và nút nên cao theo nội dung, các ô cùng hàng bằng nhau nhờ lưới */
+.pk-packages .service-card-modern.pk-card {
+    aspect-ratio: auto;
+    height: auto;
+    cursor: pointer;
+}
+
+.pk-packages .pk-card.is-selected {
+    box-shadow: inset 0 0 0 3px #f58220;
+}
+
+/* Ảnh gói là ảnh 4:3: giữ nguyên tỷ lệ để không cắt mất khuôn mặt; flex: none để thẻ không co ảnh lại khi nội dung dài */
+.pk-packages .pk-card .service-card-image {
+    aspect-ratio: 4 / 3;
+    flex: none;
+    height: auto;
+}
+
+.pk-packages .pk-flag {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 5px 14px 5px 12px;
+    border-radius: 0 0 14px 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(120deg, #1da58f, #34c3a9);
+}
+
+.pk-packages .pk-flag.is-closed {
+    background: linear-gradient(120deg, #7b8794, #a0aab4);
+}
+
+.pk-packages .pk-card .service-card-body {
+    flex: 1 1 auto;
+    padding: 14px 8px 18px;
+}
+
+.pk-packages .pk-card-cat {
+    margin-bottom: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #f58220;
+    transition: color 0.3s ease;
+}
+
+.pk-packages .service-card-title {
+    min-height: 2.8em;
+    margin-bottom: 8px;
+}
+
+.pk-packages .pk-card-tag {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #5a6b78;
+    display: -webkit-box;
+    line-clamp: 3;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 4.5em;
+    transition: color 0.3s ease;
+}
+
+.pk-packages .pk-card-meta {
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: #5a6b78;
+    transition: color 0.3s ease;
+}
+
+.pk-packages .pk-card-price {
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.pk-packages .pk-card-price small {
+    display: block;
+    font-size: 13px;
+    color: #5a6b78;
+    transition: color 0.3s ease;
+}
+
+.pk-packages .pk-card-price strong {
+    font-size: 22px;
+    font-weight: 800;
+    color: #00a651;
+    transition: color 0.3s ease;
+}
+
+/* Rê chuột: cả ô sang xanh lá (luật chung của .service-card-modern) nên chữ riêng của gói đổi sang trắng */
+.pk-packages .pk-card:hover .pk-card-cat,
+.pk-packages .pk-card:hover .pk-card-tag,
+.pk-packages .pk-card:hover .pk-card-meta,
+.pk-packages .pk-card:hover .pk-card-price small,
+.pk-packages .pk-card:hover .pk-card-price strong {
+    color: #ffffff;
+}
+
+.pk-packages .pk-card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.pk-packages .pk-btn {
+    flex: 1;
+    border: 0;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    background: #f58220;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.pk-packages .pk-btn:hover:not(:disabled) {
+    background: #d96d10;
+    transform: translateY(-1px);
+}
+
+.pk-packages .pk-btn:disabled {
+    background: #b8c4ce;
+    cursor: not-allowed;
+}
+
+.pk-packages .pk-btn-icon {
+    width: 44px;
+    flex: none;
+    border: 0;
+    border-radius: 12px;
+    background: #f1f3f5;
+    color: #f58220;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.pk-packages .pk-btn-icon:hover {
+    background: #fdebd9;
+}
+
+.pk-packages .pk-detail {
+    margin-top: 28px;
+    background: #fff;
+    border-radius: 24px;
+    padding: clamp(16px, 3vw, 32px);
+    box-shadow: 0 10px 30px rgba(18, 82, 120, 0.16);
+    color: #12263a;
+}
+
+.pk-packages .pk-detail h3 {
+    margin: 0 0 4px;
+    font-weight: 800;
+    color: #c25d0c;
+}
+
+.pk-packages .pk-detail h5 {
+    margin: 18px 0 6px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #f58220;
+}
+
+.pk-packages .pk-detail p,
+.pk-packages .pk-detail li {
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.pk-packages .pk-note {
+    border-left: 4px solid #36c3ae;
+    background: #effaf8;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: #27485c;
+}
+
+.pk-packages .pk-label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 700;
+    color: #12263a;
+}
+
+/* Liên kết trong panel và thông báo: cam của nút, không dùng xanh da trời mặc định */
+.pk-packages .pk-book a,
+.pk-packages .pk-alert a {
+    color: #d96d10;
+    font-weight: 600;
+}
+
+.pk-packages .pk-book a:hover,
+.pk-packages .pk-alert a:hover {
+    color: #b85a0a;
+}
+
+.pk-packages .pk-muted {
+    color: #5d6f7f;
+    font-size: 14px;
+}
+
+.pk-packages .pk-alert {
+    margin-top: 14px;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 15px;
+}
+
+.pk-packages .pk-alert.is-error {
+    background: #fdeceb;
+    color: #8a1f17;
+    border: 1px solid #f5c2be;
+}
+
+.pk-packages .pk-alert.is-ok {
+    background: #e8f7ef;
+    color: #14633a;
+    border: 1px solid #b9e4cb;
+}
+
+.pk-packages .pk-alert.is-info {
+    background: #fff4e8;
+    color: #c25d0c;
+    border: 1px solid #ffd9b3;
+}
+
+.pk-packages .pk-pending {
+    margin-top: 26px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.pk-packages .pk-pending h4 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #c25d0c;
+}
+
+.pk-packages .pk-pending li {
+    font-size: 14px;
+    color: #4b5d6e;
+}
+
+.pk-packages .pk-appt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(18, 82, 120, 0.12);
+    color: #12263a;
+}
+
+.pk-packages .pk-badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    background: #f58220;
+}
+
+.pk-packages .pk-badge.is-done {
+    background: #1a9b61;
+}
+
+.pk-packages .pk-badge.is-cancel {
+    background: #c0392b;
+}
+
+/* Panel chi tiết gói + đặt lịch: đầu panel (ảnh, tên, giá), cột trái mô tả gói, cột phải thẻ đặt lịch dính khi cuộn.
+   Ô ngày và giờ là ô chỉ đọc bấm để mở cửa sổ chọn, dùng lại DatePickerModal/TimePickerModal của trang Đặt lịch. */
+.pk-packages .pk-detail-head {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 22px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f3e7da;
+}
+
+.pk-packages .pk-detail-photo {
+    width: 128px;
+    height: 96px;
+    flex: none;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.pk-packages .pk-detail-title {
+    flex: 1;
+    min-width: 0;
+}
+
+.pk-packages .pk-detail-cat {
+    font-size: 13px;
+    font-weight: 700;
+    color: #f58220;
+}
+
+.pk-packages .pk-detail-title h3 {
+    margin: 2px 0 4px;
+}
+
+.pk-packages .pk-detail-tag {
+    margin: 0;
+    color: #5a6b78;
+    font-size: 14px;
+}
+
+.pk-packages .pk-detail-price {
+    flex: none;
+    text-align: right;
+}
+
+.pk-packages .pk-detail-price small {
+    display: block;
+    font-size: 13px;
+    color: #5a6b78;
+}
+
+.pk-packages .pk-detail-price strong {
+    font-size: 26px;
+    font-weight: 800;
+    color: #00a651;
+}
+
+.pk-packages .pk-detail-close {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    align-self: flex-start;
+    border: 0;
+    border-radius: 50%;
+    background: #f1f3f5;
+    color: #5a6b78;
+    cursor: pointer;
+}
+
+.pk-packages .pk-detail-close:hover {
+    background: #fdebd9;
+    color: #f58220;
+}
+
+.pk-packages .pk-sec {
+    margin-bottom: 18px;
+}
+
+.pk-packages .pk-sec h5 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 8px;
+}
+
+.pk-packages .pk-sec h5 i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #e3f4ef;
+    color: #00a651;
+    font-size: 14px;
+}
+
+.pk-packages .pk-checks {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pk-packages .pk-checks li {
+    position: relative;
+    padding: 4px 0 4px 26px;
+}
+
+.pk-packages .pk-checks li::before {
+    content: '\2713';
+    position: absolute;
+    left: 4px;
+    top: 4px;
+    font-weight: 800;
+    color: #00a651;
+}
+
+.pk-packages .pk-steps {
+    margin: 0 0 10px;
+    padding: 0;
+    list-style: none;
+}
+
+.pk-packages .pk-steps li {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 12px;
+}
+
+.pk-packages .pk-steps li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 13px;
+    top: 28px;
+    bottom: 2px;
+    border-left: 2px dashed #f9c999;
+}
+
+.pk-packages .pk-step-no {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f58220;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pk-packages .pk-step-text {
+    padding-top: 3px;
+}
+
+.pk-packages .pk-note i {
+    color: #1da58f;
+    margin-right: 4px;
+}
+
+.pk-packages .pk-book {
+    position: sticky;
+    top: 110px;
+    padding: 22px;
+    border-radius: 18px;
+    background: #fff9f2;
+    border: 1px solid #fbd9b8;
+}
+
+.pk-packages .pk-book-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 16px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #c25d0c;
+}
+
+.pk-packages .pk-field {
+    margin-bottom: 14px;
+}
+
+.pk-packages .pk-input-icon {
+    position: relative;
+}
+
+.pk-packages .pk-input-icon .form-control {
+    padding-right: 40px;
+    cursor: pointer;
+    background-color: #fff;
+}
+
+.pk-packages .pk-input-icon .form-control:disabled {
+    cursor: not-allowed;
+    background-color: #eef2f5;
+}
+
+.pk-packages .pk-input-icon i {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #f58220;
+    pointer-events: none;
+}
+
+.pk-packages .pk-summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #e8f7ef;
+    border: 1px solid #b9e4cb;
+    color: #14633a;
+    font-size: 14px;
+}
+
+.pk-packages .pk-btn-block {
+    display: block;
+    width: 100%;
+    flex: none;
+}
+
+@media (max-width: 991px) {
+    .pk-packages .pk-book {
+        position: static;
+    }
+
+    .pk-packages .pk-detail-head {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 575px) {
+    .pk-packages .pk-detail-photo {
+        display: none;
+    }
+
+    .pk-packages .pk-detail-price {
+        text-align: left;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pk-packages .pk-card,
+    .pk-packages .pk-btn {
+        transition: none;
+    }
+}

@@ -1,0 +1,6 @@
+# Giu nguyen byte cua chi muc va tai lieu AI (tranh doi xuong dong khi clone)
+ai-rag-service/rag-gemini/vector_db_bge_m3/** -text
+*.pdf binary
+*.docx binary
+*.sh text eol=lf
+mvnw text eol=lf

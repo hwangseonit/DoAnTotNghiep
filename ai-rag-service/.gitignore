@@ -1,0 +1,137 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Cache
+.cache/
+*.cache
+
+# Vector DB (nếu không muốn commit, comment dòng này nếu muốn share)
+# vector_db/
+# rag-gemini/vector_db/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# PyCharm
+.idea/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# Node modules (nếu có frontend với Node.js)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Build outputs
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+
+# Large files
+*.pdf
+*.zip
+*.tar.gz
+*.rar
+
+# Medical documents (nếu không muốn commit PDF y tế)
+# medical_documents/*.pdf
+
+# Results/Output
+results/
+output/
+temp/
+
+# Model files (nếu có)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+models/
+
+# Faiss index files (comment nếu muốn share indexed data)
+# *.index
+# faiss.index
+
+# Specific to this project
+indexed_documents/*.json
+*.index
+
+# Dua len kho rieng tu de clone ve la chay duoc
+!medical_documents/*.pdf
+!.env
+!rag-gemini/vector_db_bge_m3/
+!rag-gemini/vector_db_bge_m3/**

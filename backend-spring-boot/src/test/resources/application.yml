@@ -1,0 +1,71 @@
+# =====================================================================
+# Cấu hình TEST an toàn cho phongkham-be-main (pk-local).
+#
+# Mục đích: che src/main/resources/application.yml (cấu hình thật) trên classpath test,
+# vì target/test-classes đứng trước target/classes. Việc che phải được kiểm chứng
+# bởi TestConfigShadowTest — CHƯA CHẠY.
+#
+# Không chứa secret thật. Placeholder ${...} KHÔNG có giá trị mặc định: nếu một test
+# @SpringBootTest khởi động context mà thiếu biến môi trường, guard local sẽ dừng
+# trước khi tạo kết nối (fail-closed). Không bật tạo schema.
+# =====================================================================
+
+pk:
+  local:
+    config-source: test
+    daead-key-b64: ${PK_LOCAL_DAEAD_KEY_B64}
+
+spring:
+  profiles:
+    active: local
+
+  datasource:
+    url: jdbc:mysql://127.0.0.1:13306/pk_local?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Ho_Chi_Minh&useSSL=false&allowPublicKeyRetrieval=true
+    username: pk_local_app
+    password: ${PK_LOCAL_MYSQL_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  sql:
+    init:
+      mode: never
+
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: none
+
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 16379
+      password: ${PK_LOCAL_REDIS_PASSWORD}
+
+  cache:
+    type: redis
+    redis:
+      time-to-live: 10m
+
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.mail.MailSenderAutoConfiguration
+      - org.springframework.boot.autoconfigure.mail.MailSenderValidatorAutoConfiguration
+
+jwt:
+  secret: ${PK_LOCAL_JWT_SECRET_B64}
+  access_ttl: 3600
+  refresh_ttl: 604800
+
+# --- Giá trị GIẢ chỉ để thỏa placeholder cũ; không phải secret, không phải bằng chứng cô lập ---
+r2:
+  bucket: pk-local-test-dummy-bucket
+  access_key: pk-local-test-dummy-access-key
+  secret_key: pk-local-test-dummy-secret-key
+  endpoint: http://127.0.0.1:9
+
+ID_PHONE: pk-local-test-dummy-id-phone
+API_KEY_PHONE: pk-local-test-dummy-api-key-phone
+
+security:
+  crypto:
+    aes:
+      key-base64: unused-in-pk-local-test

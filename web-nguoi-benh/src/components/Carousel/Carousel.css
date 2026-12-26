@@ -1,0 +1,328 @@
+/* Slider đầu trang chủ (bố cục chia đôi): chữ + nút bên trái trên nền xanh lá thương hiệu, ảnh thật bên phải.
+   Các slide xếp chồng trong cùng một ô lưới nên chiều cao ổn định, không nhảy khi chuyển slide. */
+.home-first-screen {
+    display: flex;
+    flex-direction: column;
+    /* Header nằm ngoài khối này để dính (sticky) suốt trang; trừ chiều cao header ~155px để màn đầu vẫn vừa một màn hình */
+    min-height: calc(calc(100vh * var(--vh-fix)) - 155px);
+    min-height: calc(calc(100svh * var(--vh-fix)) - 155px);
+}
+
+.home-first-screen > .hero-carousel {
+    flex: 1;
+}
+
+.hero-carousel {
+    --hero-pad: max(24px, calc((100vw - 1320px) / 2 + 12px));
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    color: #ffffff;
+    background: linear-gradient(120deg, #064b32 0%, #087346 55%, #0a8a55 100%);
+    display: flex;
+    min-height: 480px;
+}
+
+.hero-slides {
+    position: relative;
+    flex: 1;
+    display: grid;
+}
+
+.hero-slide {
+    position: relative;
+    overflow: hidden;
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: minmax(0, 9fr) minmax(0, 12fr);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.7s ease, visibility 0s linear 0.7s;
+}
+
+.hero-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+/* Nền bên trái = chính ảnh của slide, phóng to, làm mờ (không gian của ảnh) + lớp tối nhẹ đảm bảo chữ trắng đọc rõ.
+   Ảnh nét bên phải mờ dần vào lớp này nên liền mạch (cùng một ảnh), không còn mảng màu phẳng. */
+.hero-slide::before {
+    content: '';
+    position: absolute;
+    inset: -30px;
+    z-index: 0;
+    background: var(--hero-img) center / cover no-repeat;
+    /* độ mờ vừa phải (không loá): vẫn thấy hình khối của ảnh nhưng không rõ chi tiết; giữ nguyên độ bão hòa màu của ảnh */
+    filter: blur(16px);
+}
+
+.hero-slide::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, rgba(3, 38, 28, 0.84) 0%, rgba(3, 38, 28, 0.66) 42%, rgba(3, 38, 28, 0.3) 100%);
+    pointer-events: none;
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 56px 32px 112px var(--hero-pad);
+}
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 16px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #ffc890;
+}
+
+.hero-eyebrow::before {
+    content: '';
+    width: 36px;
+    height: 3px;
+    border-radius: 2px;
+    background: #f58220;
+}
+
+.hero-title {
+    margin: 0 0 18px;
+    font-size: clamp(30px, 3.6vw, 52px);
+    line-height: 1.18;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+.hero-text {
+    max-width: 520px;
+    margin: 0 0 30px;
+    font-size: 18px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.9);
+    /* câu mô tả giữ chữ thường (luật chung của web viết hoa đầu mỗi từ chỉ dành cho tiêu đề) */
+    text-transform: none;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 2px solid transparent;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hero-btn-primary {
+    background: #f58220;
+    border-color: #f58220;
+    color: #ffffff;
+}
+
+.hero-btn-primary:hover,
+.hero-btn-primary:focus-visible {
+    background: #d96d10;
+    border-color: #d96d10;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.hero-btn-outline {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.85);
+    color: #ffffff;
+}
+
+.hero-btn-outline:hover,
+.hero-btn-outline:focus-visible {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #087346;
+    transform: translateY(-2px);
+}
+
+.hero-btn:focus-visible,
+.hero-arrow:focus-visible,
+.hero-dot:focus-visible {
+    outline: 3px solid #ffc890;
+    outline-offset: 2px;
+}
+
+.hero-media {
+    position: relative;
+    z-index: 1;
+    min-height: 100%;
+    /* mép trái ảnh mờ dần vào nền xanh để ảnh và khối chữ liền nhau */
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%);
+    mask-image: linear-gradient(to right, transparent 0, #000 9%);
+}
+
+.hero-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+}
+
+/* Điều khiển: nằm dưới khối chữ, thẳng cột với chữ */
+.hero-controls {
+    position: absolute;
+    left: var(--hero-pad);
+    bottom: 28px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Toàn trang đang thu phóng 0.8 (main.css) nên 52px hiển thị khoảng 42px; vùng bấm của chấm 55px hiển thị khoảng 44px */
+.hero-arrow {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    background: rgba(0, 0, 0, 0.15);
+    color: #ffffff;
+    font-size: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.hero-arrow:hover {
+    background: #ffffff;
+    color: #087346;
+}
+
+.hero-pause {
+    margin-left: 6px;
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.hero-dots {
+    display: flex;
+    align-items: center;
+}
+
+/* Vùng bấm lớn để dễ chạm; chấm thật nhỏ bên trong */
+.hero-dot {
+    width: 55px;
+    height: 55px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.hero-dot span {
+    display: block;
+    width: 12px;
+    height: 12px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.55);
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.hero-dot:hover span {
+    background: #ffffff;
+}
+
+.hero-dot.is-active span {
+    width: 34px;
+    background: #f58220;
+}
+
+@media (max-width: 991px) {
+    /* Màn nhỏ: slide cao theo nội dung (không kéo giãn theo màn hình) để không có khoảng trống */
+    .home-first-screen {
+        min-height: 0;
+    }
+
+    .home-first-screen > .hero-carousel {
+        flex: none;
+    }
+
+    .hero-carousel {
+        --hero-pad: 24px;
+        min-height: 0;
+    }
+
+    /* Điện thoại và máy tính bảng: ảnh ở trên, chữ bên dưới */
+    .hero-slide {
+        grid-template-columns: 1fr;
+        grid-template-rows: clamp(240px, 46vw, 440px) auto;
+    }
+
+    /* ảnh ở trên, chữ ở dưới: lớp tối chạy theo chiều dọc (nhạt ở phần ảnh, đậm ở phần chữ) */
+    .hero-slide::after {
+        background: linear-gradient(180deg, rgba(3, 38, 28, 0.2) 0%, rgba(3, 38, 28, 0.62) 38%, rgba(3, 38, 28, 0.86) 100%);
+    }
+
+    .hero-media {
+        grid-row: 1;
+        -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+    }
+
+    .hero-copy {
+        grid-row: 2;
+        padding: 20px 24px 96px;
+    }
+
+    .hero-title {
+        font-size: 30px;
+    }
+
+    .hero-text {
+        font-size: 16px;
+        margin-bottom: 22px;
+    }
+
+    .hero-btn {
+        flex: 1 1 100%;
+        padding: 13px 20px;
+    }
+
+    .hero-controls {
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-slide,
+    .hero-dot span,
+    .hero-btn {
+        transition: none;
+    }
+}

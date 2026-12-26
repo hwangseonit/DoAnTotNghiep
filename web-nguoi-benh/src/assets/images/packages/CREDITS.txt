@@ -1,0 +1,13 @@
+Ảnh 6 gói khám của web bệnh nhân (dự án học tập, phi thương mại). Tất cả lấy từ Pexels, theo Pexels License
+(https://www.pexels.com/license/: miễn phí dùng, không bắt buộc ghi nguồn). Cắt 4:3, thu về 1200x900, nén JPEG; không chỉnh màu hay ghép ảnh.
+Ảnh chụp người mẫu nước ngoài, chỉ minh họa chủ đề của gói.
+
+GOI_KSK_CB.jpg              - https://www.pexels.com/photo/5215000/   (bác sĩ đo huyết áp cho bệnh nhân, phòng sáng)
+GOI_TU_VAN_DINH_DUONG.jpg   - https://www.pexels.com/photo/15319040/  (bảng kế hoạch bữa ăn trong tuần và bát trái cây)
+GOI_KHAM_NHANH.jpg          - https://www.pexels.com/photo/7108344/   (đo huyết áp, cận cảnh)
+GOI_KSK_TQ.jpg              - https://www.pexels.com/photo/8460100/   (bác sĩ nghe tim cho bệnh nhân, có máy đo điện tim)
+GOI_TIEU_DUONG.jpg          - https://www.pexels.com/photo/6941101/   (máy đo đường huyết)
+GOI_THAN_HUYET_HOC.jpg      - https://www.pexels.com/photo/8460346/   (ống máu xét nghiệm và giá ống mẫu)
+
+Chưa xác minh tên tác giả từng ảnh (không bắt buộc theo giấy phép). Ảnh gốc tải ngày 15/11/2026; các ảnh đã dùng trước đó cho dịch vụ
+(assets/images/services/) được giữ nguyên, không xóa.

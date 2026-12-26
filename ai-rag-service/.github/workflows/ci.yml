@@ -1,0 +1,70 @@
+name: Build and Deploy
+
+on:
+  push:
+    branches: [ main ]
+
+env:
+  IMAGE_NAME: ai-pageindex-rag-gemini
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: Build Docker Image
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Build Docker image
+      run: |
+        docker build -t ${{ env.IMAGE_NAME }}:latest .
+      
+    - name: Save Docker image
+      run: |
+        docker save ${{ env.IMAGE_NAME }}:latest | gzip > docker-image.tar.gz
+    
+    - name: Upload Docker image
+      uses: actions/upload-artifact@v4
+      with:
+        name: docker-image
+        path: docker-image.tar.gz
+        retention-days: 1
+
+  deploy:
+    runs-on: ubuntu-latest
+    name: Deploy to VPS
+    needs: build
+    
+    steps:
+    - name: Download Docker image
+      uses: actions/download-artifact@v4
+      with:
+        name: docker-image
+    
+    - name: Copy image to VPS
+      uses: appleboy/scp-action@v0.1.7
+      with:
+        host: ${{ secrets.VPS_HOST }}
+        username: ${{ secrets.VPS_USER }}
+        key: ${{ secrets.VPS_SSH_KEY }}
+        port: ${{ secrets.VPS_PORT }}
+        source: "docker-image.tar.gz"
+        target: "/tmp/"
+    
+    - name: Deploy on VPS
+      uses: appleboy/ssh-action@v1.0.3
+      with:
+        host: ${{ secrets.VPS_HOST }}
+        username: ${{ secrets.VPS_USER }}
+        key: ${{ secrets.VPS_SSH_KEY }}
+        port: ${{ secrets.VPS_PORT }}
+        script: |
+          cd /tmp
+          gunzip -c docker-image.tar.gz | docker load
+          cd ~/AI-PageIndex
+          docker compose down
+          docker compose up -d
+          docker system prune -f
+          rm -f /tmp/docker-image.tar.gz
+          echo "✅ Deploy completed!"

@@ -1,0 +1,445 @@
+/* Trang Giới thiệu: giao diện hiện đại, cùng bảng màu với header (cam - xanh lá - xanh ngọc).
+   Mọi selector nằm trong .about-page để không ảnh hưởng mục Chuyên khoa ở trang chủ (cũng dùng tên .departments-grid). */
+.about-page {
+  --about-green: #00a651;
+  --about-teal: #0e8096;
+  --about-orange: #f58220;
+  --about-navy: #1a2b49;
+  --about-text: #4a5a73;
+  background: #ffffff;
+}
+
+/* ---------- Tiêu đề mục ---------- */
+.about-page .section-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--about-orange), #00a651);
+  box-shadow: 0 10px 24px rgba(0, 166, 81, 0.28);
+}
+
+.about-page .section-title {
+  position: relative;
+  text-align: center;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--about-navy);
+  padding-bottom: 18px;
+  margin: 0 0 48px;
+  letter-spacing: -0.3px;
+  border-bottom: none;
+}
+
+.about-page .section-title::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 84px;
+  height: 4px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--about-orange), #00a651);
+}
+
+/* ---------- Giới thiệu + các khoa ---------- */
+.about-page .about-intro-section {
+  padding: 80px 0 70px;
+  background: linear-gradient(180deg, #f1f8f4 0%, #ffffff 100%);
+}
+
+.about-page .about-intro-content {
+  max-width: 1180px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about-page .about-eyebrow {
+  display: inline-block;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: rgba(0, 166, 81, 0.12);
+  color: #008f45;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.about-page .about-heading {
+  margin: 16px 0 14px;
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--about-navy);
+  letter-spacing: -0.5px;
+}
+
+.about-page .intro-text {
+  max-width: 880px;
+  margin: 0 auto 56px;
+  font-size: 17px;
+  line-height: 1.85;
+  color: var(--about-text);
+  text-align: center;
+}
+
+.about-page .departments-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  text-align: center;
+}
+
+.about-page .department-card {
+  --accent: var(--about-green);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 36px 24px 28px;
+  background: #ffffff;
+  border: 1px solid #e9eef4;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(26, 43, 73, 0.07);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.about-page .department-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--accent);
+}
+
+.about-page .department-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--accent);
+  box-shadow: 0 18px 40px rgba(26, 43, 73, 0.14);
+}
+
+.about-page .dept-icon {
+  width: 76px;
+  height: 76px;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(26, 43, 73, 0.18);
+  transition: transform 0.3s ease;
+}
+
+.about-page .department-card:hover .dept-icon {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.about-page .dept-title {
+  margin: 0 0 12px;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--about-navy);
+}
+
+.about-page .dept-description {
+  flex: 1;
+  margin: 0 0 22px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--about-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.about-page .dept-btn {
+  padding: 9px 26px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  background: transparent;
+  color: var(--about-navy);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.about-page .dept-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* ---------- Phương pháp điều trị ---------- */
+.about-page .treatment-methods-section {
+  padding: 80px 0;
+  background: #f6f9fb;
+}
+
+.about-page .treatments-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.about-page .treatment-card {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(26, 43, 73, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-page .treatment-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(26, 43, 73, 0.15);
+}
+
+.about-page .treatment-image {
+  position: relative;
+  min-height: 240px;
+  overflow: hidden;
+}
+
+.about-page .treatment-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.about-page .treatment-card:hover .treatment-image img {
+  transform: scale(1.07);
+}
+
+.about-page .treatment-index {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--about-orange), #00a651);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.about-page .treatment-content {
+  padding: 28px 28px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about-page .treatment-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--about-navy);
+}
+
+.about-page .treatment-divider {
+  width: 48px;
+  height: 3px;
+  margin: 14px 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--about-orange), #00a651);
+}
+
+.about-page .treatment-description {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--about-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------- Hoạt động ---------- */
+.about-page .activities-section {
+  padding: 80px 0;
+  background: #ffffff;
+}
+
+.about-page .activities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.about-page .activity-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 36px 28px;
+  border-radius: 18px;
+  border: 1px solid rgba(26, 43, 73, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-page .activity-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(26, 43, 73, 0.12);
+}
+
+.about-page .activity-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: var(--about-green);
+  font-size: 28px;
+  box-shadow: 0 8px 20px rgba(26, 43, 73, 0.12);
+}
+
+.about-page .activity-divider {
+  width: 40px;
+  height: 3px;
+  margin: 18px 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--about-orange), #00a651);
+}
+
+.about-page .activity-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  font-weight: 500;
+  color: var(--about-navy);
+}
+
+/* ---------- Không gian điều trị ---------- */
+.about-page .facilities-section {
+  padding: 80px 0 90px;
+  background: #f6f9fb;
+}
+
+.about-page .facilities-gallery {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 16px;
+  height: 460px;
+}
+
+.about-page .facility-main,
+.about-page .facility-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 10px 26px rgba(26, 43, 73, 0.1);
+}
+
+.about-page .facility-main img,
+.about-page .facility-item img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.about-page .facility-main:hover img,
+.about-page .facility-item:hover img {
+  transform: scale(1.06);
+}
+
+.about-page .facility-main {
+  min-height: 0;
+}
+
+.about-page .facility-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  min-height: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1199px) {
+  .about-page .departments-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-page .treatments-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 991px) {
+  .about-page .activities-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-page .facilities-gallery {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .about-page .facility-main {
+    height: 320px;
+  }
+}
+
+@media (max-width: 767px) {
+  .about-page .about-heading {
+    font-size: 30px;
+  }
+
+  .about-page .section-title {
+    font-size: 25px;
+  }
+
+  .about-page .about-intro-section,
+  .about-page .treatment-methods-section,
+  .about-page .activities-section,
+  .about-page .facilities-section {
+    padding: 56px 0;
+  }
+
+  .about-page .departments-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-page .treatment-card {
+    grid-template-columns: 1fr;
+  }
+
+  .about-page .treatment-image {
+    min-height: 200px;
+  }
+
+  .about-page .facility-main {
+    height: 240px;
+  }
+
+  .about-page .facility-grid {
+    grid-template-rows: none;
+    grid-auto-rows: 150px;
+  }
+}

@@ -1,0 +1,87 @@
+# =====================================================================
+# Cấu hình backend LOCAL (pk-local) — phongkham-be-main
+#
+# Dự kiến nạp bằng (CHƯA CHẠY, CHƯA KIỂM CHỨNG):
+#   --spring.config.location=file:<đường dẫn tuyệt đối>/local-dev/application-local.yml
+#   --spring.profiles.active=local
+# Mục tiêu: THAY THẾ vị trí cấu hình mặc định để không nạp
+# src/main/resources/application.yml (chứa cấu hình thật).
+# Mục tiêu này chưa được kiểm chứng bằng chạy ứng dụng.
+#
+# File này KHÔNG chứa secret. Mọi secret là placeholder ${...} KHÔNG có
+# giá trị mặc định; thiếu biến môi trường thì ứng dụng phải lỗi khi khởi động.
+#
+# CẢNH BÁO: Các lớp Java cô lập PayOS / email / SMS / R2-S3 / scheduler /
+# khóa mã hóa local CHƯA được triển khai. File này KHÔNG phải bằng chứng
+# đã cô lập dịch vụ ngoài. Backend local vẫn bị khóa chạy.
+# =====================================================================
+
+pk:
+  local:
+    # Marker nguồn cấu hình, dành cho hàng rào kiểm tra Java (chưa triển khai).
+    config-source: runtime-local
+    # Khóa DAEAD local (64 byte, Base64). HIỆN CHƯA điều khiển CryptoConverter:
+    # converter vẫn lấy bean DeterministicAead từ CryptoConfig cho tới khi
+    # Java hỗ trợ local được triển khai và kiểm chứng.
+    daead-key-b64: ${PK_LOCAL_DAEAD_KEY_B64}
+
+spring:
+  profiles:
+    active: local
+
+  datasource:
+    url: jdbc:mysql://127.0.0.1:13306/pk_local?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Ho_Chi_Minh&useSSL=false&allowPublicKeyRetrieval=true
+    username: pk_local_app
+    password: ${PK_LOCAL_MYSQL_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  sql:
+    init:
+      mode: never              # không tự chạy schema.sql / data.sql
+
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: none           # không create / create-drop / update
+
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 16379
+      password: ${PK_LOCAL_REDIS_PASSWORD}
+
+  cache:
+    type: redis
+    redis:
+      time-to-live: 10m        # giá trị giả định cho local, không lấy từ cấu hình thật
+
+  autoconfigure:
+    # Loại auto-config gửi mail thật. Khi chưa có bean mail local (Java chưa
+    # triển khai), context sẽ thiếu JavaMailSender và dừng — đây là fail-closed,
+    # không phải bằng chứng cô lập.
+    exclude:
+      - org.springframework.boot.autoconfigure.mail.MailSenderAutoConfiguration
+      - org.springframework.boot.autoconfigure.mail.MailSenderValidatorAutoConfiguration
+
+jwt:
+  # Ánh xạ tới @Value("${jwt.secret}") — SecurityConfig.java:39, JwtServiceImpl.java:19
+  secret: ${PK_LOCAL_JWT_SECRET_B64}
+  # Giá trị giả định (kiểu int theo JwtServiceImpl.java:21-22); đơn vị CHƯA XÁC MINH.
+  access_ttl: 3600
+  refresh_ttl: 604800
+
+# --- Giá trị GIẢ chỉ để thỏa placeholder cũ; KHÔNG phải secret, KHÔNG phải bằng chứng cô lập ---
+r2:
+  bucket: pk-local-dummy-bucket
+  access_key: pk-local-dummy-access-key
+  secret_key: pk-local-dummy-secret-key
+  endpoint: http://127.0.0.1:9
+
+ID_PHONE: pk-local-dummy-id-phone
+API_KEY_PHONE: pk-local-dummy-api-key-phone
+
+security:
+  crypto:
+    aes:
+      # Bắt buộc có theo CryptoConfig.java:20 nhưng không được dùng làm khóa.
+      key-base64: unused-in-pk-local

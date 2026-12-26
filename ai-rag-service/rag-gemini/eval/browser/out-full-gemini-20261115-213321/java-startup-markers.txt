@@ -1,0 +1,1 @@
+﻿2026-11-15T21:33:40.616+07:00  INFO 31036 --- [           main] com.dcm.demo.DemoApplication             : Started DemoApplication in 14.024 seconds (process running for 14.641)

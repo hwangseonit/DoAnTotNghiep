@@ -1,0 +1,69 @@
+/* Hiệu ứng hiện dần khi cuộn (lớp do ScrollReveal.jsx thêm). Dùng animation với fill-mode "backwards" nên sau khi chạy xong phần tử trở về
+   kiểu gốc của nó: các hiệu ứng rê chuột (nhấc thẻ, đổi màu) không bị ghi đè. */
+/* Ẩn chờ tới lúc cuộn tới; bộ đếm giờ reveal-failsafe tự hiện sau 2,5 giây để nội dung không bao giờ bị kẹt trong suốt */
+.reveal {
+    opacity: 0;
+    animation: reveal-failsafe 0.01s linear 2.5s forwards;
+}
+
+@keyframes reveal-failsafe {
+    to {
+        opacity: 1;
+    }
+}
+
+.reveal.reveal-run {
+    opacity: 1;
+    animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+}
+
+.reveal.reveal-zoom.reveal-run {
+    animation-name: reveal-zoom;
+}
+
+@keyframes reveal-up {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes reveal-zoom {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Gạch chân tiêu đề mục chạy dài ra khi tiêu đề hiện */
+.section-header.reveal-run h2::after {
+    animation: reveal-underline 0.9s ease-out calc(var(--reveal-delay, 0ms) + 0.25s) backwards;
+}
+
+@keyframes reveal-underline {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal.reveal-run {
+        opacity: 1;
+        animation: none;
+    }
+}

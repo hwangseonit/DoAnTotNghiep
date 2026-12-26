@@ -1,0 +1,104 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Documentation
+*.md
+!README.md
+
+# Test files
+test_*.py
+tests/
+
+# Jupyter
+*.ipynb
+.ipynb_checkpoints/
+
+# Logs
+*.log
+
+# Environment files (will be provided at runtime)
+.env
+
+# Temporary files
+*.tmp
+*.bak
+*.old
+
+# PageIndex files not needed
+PageIndex/tutorials/
+PageIndex/cookbook/
+PageIndex/tests/
+PageIndex/*.md
+PageIndex/CHANGELOG.md
+PageIndex/LICENSE
+
+# Batch/Script files (không cần trong Docker image)
+*.bat
+*.sh
+
+# Nhưng GIỮ LẠI các file build scripts cho local testing
+!fix-vps-docker.sh
+!test-faiss-docker.sh
+
+# Cache
+.cache/
+.pytest_cache/
+
+# Docker và Git metadata (giảm image size)
+.git/
+.github/
+docker-compose.yml
+Dockerfile
+.dockerignore
+
+# Files không cần thiết trong runtime
+FIX_*.md
+DEPLOY_*.md
+TEST_*.md
+QUICK_*.txt
+*_NOTES.md
+PRESENTATION_*.md

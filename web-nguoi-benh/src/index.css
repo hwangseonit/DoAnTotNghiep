@@ -1,0 +1,121 @@
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  font-family: var(--default-font, "Karla", system-ui, -apple-system, "Segoe UI", Arial, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hide accessibility/notification sections that might cause spacing issues */
+section[aria-label*="Notification"],
+section[aria-label*="notification"] {
+  display: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Reset padding for all sections at body level without id */
+body>section:not([id]),
+body>div>section:not([id]) {
+  padding: 0 !important;
+}
+
+#root {
+  width: 100%;
+  min-height: calc(100vh * var(--vh-fix));
+}
+
+/* Custom Header Button Styles */
+.cta-btn-appointment {
+  background: var(--accent-color, #f58220) !important;
+  color: var(--contrast-color, #ffffff) !important;
+  padding: 10px 20px !important;
+  border-radius: 50px !important;
+  font-weight: 600 !important;
+  transition: all 0.4s !important;
+  border: 2px solid var(--accent-color, #f58220) !important;
+}
+
+.cta-btn-appointment:hover {
+  background: color-mix(in srgb, var(--accent-color, #f58220), transparent 15%) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(245, 130, 32, 0.4) !important;
+}
+
+.container,
+.container-sm,
+.container-md,
+.container-lg,
+.container-xl,
+.container-xxl {
+  max-width: 1500px !important;
+}
+
+/* Override Bootstrap container trong mọi breakpoint */
+@media (min-width: 576px) {
+
+  .container,
+  .container-sm {
+    max-width: 1500px !important;
+  }
+}
+
+@media (min-width: 768px) {
+
+  .container,
+  .container-sm,
+  .container-md {
+    max-width: 1500px !important;
+  }
+}
+
+@media (min-width: 992px) {
+
+  .container,
+  .container-sm,
+  .container-md,
+  .container-lg {
+    max-width: 1500px !important;
+  }
+}
+
+@media (min-width: 1200px) {
+
+  .container,
+  .container-sm,
+  .container-md,
+  .container-lg,
+  .container-xl {
+    max-width: 1500px !important;
+  }
+}
+
+@media (min-width: 1400px) {
+
+  .container,
+  .container-sm,
+  .container-md,
+  .container-lg,
+  .container-xl,
+  .container-xxl {
+    max-width: 1500px !important;
+  }
+}
+
+/* Services Section Background - giống Customer Services */
+.services.section {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%) !important;
+}
+
+/* About Section - giữ background trắng */
+.about.section {
+  background: #ffffff !important;
+}

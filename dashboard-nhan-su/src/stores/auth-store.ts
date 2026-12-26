@@ -1,0 +1,107 @@
+import { create } from 'zustand'
+import { endClientSession } from '@/lib/session-end'
+
+import {
+  getAuthToken,
+  getUserData,
+  setAuthToken,
+  setUserData,
+} from '@/lib/auth-storage'
+import { type User, UserRole } from '@/types/auth'
+
+/**
+ * Normalize role string to UserRole enum
+ * Handles case-insensitive role matching
+ */
+function normalizeRole(role: string): UserRole {
+  const roleUpper = role.toUpperCase()
+
+  // Direct match
+  if (Object.values(UserRole).includes(roleUpper as UserRole)) {
+    return roleUpper as UserRole
+  }
+
+  // Fallback mapping for common variations
+  const roleMapping: Record<string, UserRole> = {
+    'ADMIN': UserRole.ADMIN,
+    'BAC_SI': UserRole.BAC_SI,
+    'BACSI': UserRole.BAC_SI,
+    'DOCTOR': UserRole.BAC_SI,
+    'LE_TAN': UserRole.LE_TAN,
+    'LETAN': UserRole.LE_TAN,
+    'RECEPTIONIST': UserRole.LE_TAN,
+  }
+
+  return roleMapping[roleUpper] || (role as UserRole)
+}
+
+interface AuthState {
+  user: User | null
+  accessToken: string
+  isAuthenticated: boolean
+  setUser: (user: User | null) => void
+  setAccessToken: (accessToken: string) => void
+  login: (user: User, accessToken: string) => void
+  logout: () => void
+}
+
+export const useAuthStore = create<AuthState>()((set, get) => {
+  // Initialize from localStorage
+  const initToken = getAuthToken() || ''
+  const initUser = getUserData<User>()
+
+  return {
+    user: initUser,
+    accessToken: initToken,
+    isAuthenticated: !!initToken && !!initUser,
+
+    setUser: (user) => {
+      if (user) {
+        setUserData(user)
+      }
+      set({ user, isAuthenticated: !!user })
+    },
+
+    setAccessToken: (accessToken) => {
+      if (accessToken) {
+        setAuthToken(accessToken)
+      }
+      set({ accessToken, isAuthenticated: !!accessToken })
+    },
+
+    login: (user, accessToken) => {
+      // CHATBOT-HISTORY-FIX5: đổi tài khoản khi phiên cũ còn → kết thúc phiên cũ (socket, đăng ký, cache, chưa đọc) trước
+      if (get().user || get().accessToken || getAuthToken()) {
+        endClientSession()
+      }
+
+      // Normalize role to ensure consistency
+      const normalizedUser: User = {
+        ...user,
+        role: normalizeRole(user.role),
+      }
+
+      console.log('🟡 [Auth Store] Original role:', user.role)
+      console.log('🟡 [Auth Store] Normalized role:', normalizedUser.role)
+
+      setUserData(normalizedUser)
+      setAuthToken(accessToken)
+      set({
+        user: normalizedUser,
+        accessToken,
+        isAuthenticated: true,
+      })
+    },
+
+    // CHATBOT-HISTORY-FIX5: luồng đăng xuất dùng chung (SignOutDialog ở nav-user và profile-dropdown đều gọi hàm này)
+    logout: () => {
+      endClientSession()
+
+      set({
+        user: null,
+        accessToken: '',
+        isAuthenticated: false,
+      })
+    },
+  }
+})

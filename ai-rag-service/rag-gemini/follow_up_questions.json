@@ -1,0 +1,101 @@
+{
+  "symptom_categories": {
+    "đau_đầu": {
+      "keywords": ["đau đầu", "nhức đầu", "đau nửa đầu", "chóng mặt", "hoa mắt"],
+      "follow_ups": [
+        "Đau ở vị trí nào? (trán, thái dương, sau gáy, toàn bộ đầu)",
+        "Đau có tính chất như thế nào? (nhói, âm ỉ, căng, nhức nhối)",
+        "Có kèm theo buồn nôn, nôn, sợ ánh sáng không?",
+        "Đau bắt đầu khi nào? Có yếu tố gây ra không? (stress, thức khuya, đói...)"
+      ]
+    },
+    "đau_bụng": {
+      "keywords": ["đau bụng", "đau dạ dày", "đau ruột", "đau bụng dưới", "đau bụng trên"],
+      "follow_ups": [
+        "Đau ở vị trí nào? (bụng trên, dưới, hai bên, quanh rốn)",
+        "Tính chất cơn đau? (âm ỉ, đau buốt, đau quặn từng cơn)",
+        "Có kèm theo triệu chứng nào? (buồn nôn, tiêu chảy, táo bón, sốt)",
+        "Đã ăn gì lạ hoặc để lâu không? Đau có liên quan đến bữa ăn không?"
+      ]
+    },
+    "ho_sốt": {
+      "keywords": ["ho", "sốt", "viêm họng", "đau họng", "sổ mũi"],
+      "follow_ups": [
+        "Sốt bao nhiêu độ? Sốt từ khi nào?",
+        "Ho có đờm không? Đờm màu gì? (trong, vàng, xanh, có máu)",
+        "Có khó thở, thở khò khè không?",
+        "Có tiếp xúc với người bị cảm cúm hoặc COVID không?"
+      ]
+    },
+    "da_liễu": {
+      "keywords": ["ngứa", "nổi mẩn", "mụn", "dị ứng da", "viêm da"],
+      "follow_ups": [
+        "Vị trí nào bị ngứa/mẩn? (mặt, tay, chân, toàn thân)",
+        "Mẩn có hình dạng như thế nào? (đỏ, phồng rộp, có nước, vảy)",
+        "Có dùng mỹ phẩm, thuốc, ăn gì mới không?",
+        "Ngứa nhiều vào lúc nào? (ban đêm, sau tắm, sau ăn)"
+      ]
+    },
+    "mắt": {
+      "keywords": ["mắt", "nhìn mờ", "đau mắt", "viêm mắt", "cận thị"],
+      "follow_ups": [
+        "Nhìn mờ ở cả 2 mắt hay 1 bên?",
+        "Nhìn mờ xa hay gần? Có kèm đau mắt không?",
+        "Có thấy đốm đen, chớp sáng, hoặc màn che không?",
+        "Có tiền sử tiểu đường, huyết áp cao không?"
+      ]
+    },
+    "răng": {
+      "keywords": ["răng", "nhức răng", "sâu răng", "chảy máu chân răng", "viêm nướu"],
+      "follow_ups": [
+        "Răng nào bị đau? (hàm trên, dưới, bên nào)",
+        "Đau khi ăn/uống lạnh/nóng không?",
+        "Có sưng lợi, chảy máu chân răng không?",
+        "Răng có lung lay hoặc mẻ không?"
+      ]
+    },
+    "tim_mạch": {
+      "keywords": ["tim", "đau ngực", "huyết áp", "tim đập", "nhịp tim"],
+      "follow_ups": [
+        "Đau ngực ở vị trí nào? Có lan ra tay/vai/hàm không?",
+        "Đau khi nào? (nghỉ ngơi, gắng sức, căng thẳng)",
+        "Có khó thở, đổ mồ hôi, chóng mặt kèm theo không?",
+        "Có tiền sử bệnh tim, huyết áp, tiểu đường không?"
+      ]
+    },
+    "trẻ_em": {
+      "keywords": ["trẻ em", "trẻ con", "con tôi", "bé", "sốt ở trẻ"],
+      "follow_ups": [
+        "Bé bao nhiêu tuổi/tháng tuổi?",
+        "Sốt bao nhiêu độ? Sốt từ khi nào?",
+        "Bé có ăn uống bình thường không? Có quấy khóc nhiều không?",
+        "Có tiêu chảy, nôn, phát ban không?"
+      ]
+    },
+    "thai_sản": {
+      "keywords": ["thai", "mang thai", "có thai", "khám thai", "sinh"],
+      "follow_ups": [
+        "Hiện thai được bao nhiêu tuần/tháng?",
+        "Có triệu chứng bất thường nào? (ra máu, đau bụng, chóng mặt)",
+        "Đã khám thai định kỳ chưa? Thai có phát triển bình thường không?",
+        "Có bệnh nền nào? (tiểu đường, huyết áp, tim mạch)"
+      ]
+    },
+    "general": {
+      "keywords": [],
+      "follow_ups": [
+        "Bạn có thể mô tả chi tiết hơn về triệu chứng không?",
+        "Triệu chứng xuất hiện từ khi nào?",
+        "Có dùng thuốc gì hoặc điều trị gì chưa?",
+        "Có tiền sử bệnh lý hoặc dị ứng gì không?"
+      ]
+    }
+  },
+  "ending_actions": [
+    "Bạn có thể mô tả thêm để tôi tư vấn chính xác hơn nhé.",
+    "Dựa trên thông tin này, bạn có thể chọn bác sĩ phù hợp ở bên phải.",
+    "Tôi đã cung cấp tài liệu tham khảo bên dưới, bạn có thể xem thêm.",
+    "Để được chẩn đoán chính xác, bạn nên đến phòng khám để bác sĩ thăm khám trực tiếp.",
+    "Bạn có câu hỏi gì khác về triệu chứng này không?"
+  ]
+}

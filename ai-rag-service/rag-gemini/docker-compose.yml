@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  rag-gemini:
+    build: .
+    container_name: rag-gemini
+    env_file: .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./vector_db:/app/vector_db
+    restart: unless-stopped

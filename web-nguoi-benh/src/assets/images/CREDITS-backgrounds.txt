@@ -1,0 +1,5 @@
+Ảnh nền các khung trang chủ (dự án học tập, phi thương mại). Tất cả lấy từ Wikimedia Commons.
+
+doctors-section-bg.jpg  - "Campbell County Memorial Hospital lobby in Gillette, Wyoming", tác giả Mr. Satterly, giấy phép CC0.
+services-section-bg.jpg - "New childrens hospital helsinki - reception with info desk.jpg", tác giả Sinikka Halme, giấy phép CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Ảnh được cắt/phủ lớp màu xanh lá khi hiển thị.
+news-section-bg.jpg     - "Salt Lake City Veterans Affairs Outpatient Mental Health Clinic (5355356308).jpg", Public domain (tác phẩm của chính phủ Hoa Kỳ).

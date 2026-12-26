@@ -1,0 +1,55 @@
+{
+  "llm": "GEMINI THẬT gemini-3.5-flash-lite",
+  "target": {
+    "id": 4,
+    "name": "Khám sức khỏe cơ bản",
+    "price": 450000
+  },
+  "chosenTime": "07:00",
+  "replySample": "Gói Khám sức khỏe cơ bản có giá dự kiến là 450,000 VNĐ. Đây là một lựa chọn rất phù hợp nếu bạn muốn kiểm tra tổng quát tình trạng sức khỏe của mình, tương tự như các bước khám sức khỏe toàn thân hay tầm soát cơ bản [S2]. Ngoài ra, phòng khám chúng tôi còn có các gói khác như Khám sức khỏe nhanh (giá dự kiến 350,000 VNĐ) và Khám sức khỏe tổng quát (giá dự kiến 550,000 VNĐ) để bạn linh hoạt lựa chọ",
+  "results": [
+    {
+      "id": "F1",
+      "name": "Đăng nhập bằng giao diện với tài khoản bệnh nhân thử (môi trường cô lập)",
+      "result": "PASS",
+      "detail": "POST /api/auth/login 200, vai trò=\"BENH_NHAN\", đã có phiên"
+    },
+    {
+      "id": "F2",
+      "name": "Chat (GEMINI THẬT gemini-3.5-flash-lite): hỏi gói khám → thẻ gói, \"giá dự kiến\", không tự thêm ưu đãi",
+      "result": "PASS",
+      "detail": "thẻ: 450.000 đ (dự kiến); lời chat 3 số tiền đều kèm \"dự kiến\"; không ưu đãi. Trả lời: «Gói Khám sức khỏe cơ bản có giá dự kiến là 450,000 VNĐ. Đây là một lựa chọn rất phù hợp nếu bạn muốn kiểm tra tổng quát tình trạng sức khỏe của mình, tương tự như các bước khám sức khỏe toàn thân hay tầm soát cơ bản [S2]. Ngoài ra, phòng khám chúng tôi còn có các gói khác như Khám sức khỏe nhanh (giá dự kiến 350,000 VNĐ) và Khám sức khỏe tổng quát (giá dự kiến 550,000 VNĐ) để bạn linh hoạt lựa chọ»"
+    },
+    {
+      "id": "F3",
+      "name": "Bấm nút trong chat → sang /goi-kham?goi=<ID gói đã hỏi>",
+      "result": "PASS",
+      "detail": "/goi-kham?goi=4"
+    },
+    {
+      "id": "F4",
+      "name": "Trang Gói Khám: chọn sẵn đúng gói, giá = giá backend thử, có ghi chú tải lại từ hệ thống",
+      "result": "PASS",
+      "detail": "giá 450.000 đ khớp backend thử"
+    },
+    {
+      "id": "F5",
+      "name": "Đã đăng nhập: có người khám, giờ trống khớp service-availability của backend thử, chọn giờ → tóm tắt đúng giá",
+      "result": "PASS",
+      "detail": "6 hồ sơ; 9 giờ hiển thị đều có ở backend (API 16); chọn 07:00; tóm tắt có 450.000 đ; nút Xác nhận sẵn sàng nhưng KHÔNG bấm"
+    },
+    {
+      "id": "F6",
+      "name": "Không có yêu cầu tạo/sửa lịch hẹn nào từ trình duyệt (chỉ cho phép đăng nhập, lưu chat)",
+      "result": "PASS",
+      "detail": "21 request tới Java thử; ghi: POST /api/auth/login; 0 yêu cầu tới /api/appointments ngoài GET"
+    },
+    {
+      "id": "F7",
+      "name": "Không có lỗi JavaScript chưa bắt",
+      "result": "PASS",
+      "detail": "0"
+    }
+  ],
+  "pageErrors": []
+}

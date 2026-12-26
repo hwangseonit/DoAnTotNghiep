@@ -1,0 +1,431 @@
+/*--------------------------------------------------------------
+# Chế độ tối (html[data-theme="dark"]) - phần viết tay: biến màu toàn trang và vài chỗ máy không tự sinh được.
+# Phần lớn quy tắc nằm ở dark-theme.generated.css (sinh từ CSS gốc bằng scripts/gen-dark-theme.mjs; chạy lại khi CSS gốc đổi).
+# File này được nạp SAU dark-theme.generated.css.
+--------------------------------------------------------------*/
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --background-color: #0f1720;
+  --default-color: #eef3f7;
+  --heading-color: #ffffff;
+  --surface-color: #17212b;
+  --nav-mobile-background-color: #17212b;
+  --nav-dropdown-background-color: #17212b;
+  --nav-dropdown-color: #eef3f7;
+}
+
+html[data-theme="dark"] body {
+  background-color: #0f1720;
+  color: #eef3f7;
+}
+
+html[data-theme="dark"] .light-background {
+  --background-color: #131c25;
+  --surface-color: #1b2733;
+}
+
+/* Ô nhập liệu và danh sách chọn */
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  background-color: #1b2733;
+  color: #e5ecf2;
+  border-color: #2f4050;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #9db0c0;
+}
+
+/*--------------------------------------------------------------
+# DARK-HEADER: màu hài hòa cho header và các khung nền ảnh ở chế độ tối. Chữ gần trắng, nền xanh đen dịu, điểm nhấn xanh lá.
+--------------------------------------------------------------*/
+
+/* ---------- Header: dải trên ---------- */
+html[data-theme="dark"] .header {
+  background: #0d151c;
+  box-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .header-top-wrapper {
+  background: linear-gradient(90deg, #0e171e 0%, #11212a 55%, #0f2723 100%);
+}
+
+html[data-theme="dark"] .header-top-wrapper .header-top-inner {
+  border-bottom: 1px solid rgba(0, 166, 81, 0.35);
+}
+
+html[data-theme="dark"] .header-logo-text {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .header-logo-text em {
+  color: #ffc38a;
+}
+
+html[data-theme="dark"] .header-top-wrapper .header-search {
+  background: #1a2a35;
+  border: 1px solid #2f4757;
+}
+
+html[data-theme="dark"] .header-top-wrapper .header-search:focus-within {
+  border-color: #00a651;
+  box-shadow: 0 0 0 3px rgba(0, 166, 81, 0.25);
+}
+
+html[data-theme="dark"] .header-top-wrapper .header-search input {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .header-top-wrapper .header-search input::placeholder {
+  color: #a9bac8;
+}
+
+html[data-theme="dark"] .header-top-wrapper .header-info-item .info-icon {
+  background: rgba(0, 166, 81, 0.2);
+  color: #3ee08c;
+}
+
+html[data-theme="dark"] .header-top-wrapper .header-info-item .info-icon.info-icon-ai {
+  background: linear-gradient(135deg, #7c4dff 0%, #2f8cff 100%);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .header-top-wrapper .header-info-item .info-label {
+  color: #a9bac8;
+}
+
+html[data-theme="dark"] .header-top-wrapper .header-info-item .info-value {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .header-top-wrapper .header-info-item .info-value:hover,
+html[data-theme="dark"] .header-top-wrapper .header-ai-item:hover .info-value {
+  color: #3ee08c;
+}
+
+html[data-theme="dark"] .header-top-wrapper .auth-links,
+html[data-theme="dark"] .header-top-wrapper .auth-links a,
+html[data-theme="dark"] .header-top-wrapper .user-info-btn,
+html[data-theme="dark"] .header-top-wrapper .notification-bell-btn {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .header-top-wrapper .auth-links a:hover {
+  color: #3ee08c;
+}
+
+html[data-theme="dark"] .header-top-wrapper .auth-links .divider {
+  color: #5d7385;
+}
+
+html[data-theme="dark"] .header-top-wrapper .user-info-btn.hovered,
+html[data-theme="dark"] .header-top-wrapper .user-info-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+html[data-theme="dark"] .user-dropdown {
+  background: #17232d;
+  border: 1px solid #2a3e4d;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme="dark"] .user-dropdown a,
+html[data-theme="dark"] .user-dropdown button {
+  color: #f1f5f8;
+}
+
+html[data-theme="dark"] .user-dropdown button {
+  color: #ff8a80;
+}
+
+html[data-theme="dark"] .user-dropdown a:hover,
+html[data-theme="dark"] .user-dropdown button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Header: thanh menu (xanh lá đậm hơn để dịu mắt trên nền tối) ---------- */
+html[data-theme="dark"] .header-bottom {
+  background: linear-gradient(90deg, #0a5c33 0%, #0b6b3a 100%);
+}
+
+/* ---------- Các mục có nền ảnh: lớp phủ tối theo tông riêng, ảnh vẫn thấy mờ ---------- */
+html[data-theme="dark"] .doctors.doctors-home,
+html[data-theme="dark"] .doctors.has-page-banner {
+  background-color: #0a1f17;
+  background-image: linear-gradient(rgba(6, 36, 24, 0.74), rgba(5, 28, 19, 0.86)), url('../images/doctors-section-bg.jpg');
+}
+
+html[data-theme="dark"] .services.services-home,
+html[data-theme="dark"] .services.has-page-banner {
+  background-color: #08212a;
+  background-image: linear-gradient(rgba(5, 38, 48, 0.74), rgba(4, 29, 38, 0.86)), url('../images/services-section-bg.jpg');
+}
+
+html[data-theme="dark"] .news.news-home {
+  background-color: #0b1830;
+  background-image: linear-gradient(rgba(10, 26, 58, 0.74), rgba(8, 20, 46, 0.86)), url('../images/news-section-bg.jpg');
+}
+
+html[data-theme="dark"] .services.services-home .section-header h2,
+html[data-theme="dark"] .news.news-home .section-header h2,
+html[data-theme="dark"] .doctors.doctors-home .section-title h2,
+html[data-theme="dark"] .services.has-page-banner .form-label,
+html[data-theme="dark"] .doctors.has-page-banner .form-label {
+  color: #ffffff;
+}
+
+/* Thẻ trong các mục nền ảnh */
+html[data-theme="dark"] .services .row.gy-4 {
+  background: #131f29;
+  border-top-color: #263a4a;
+  border-left-color: #263a4a;
+}
+
+html[data-theme="dark"] .service-card-modern {
+  background: #131f29;
+  border-right-color: #263a4a;
+  border-bottom-color: #263a4a;
+}
+
+html[data-theme="dark"] .service-card-modern:hover,
+html[data-theme="dark"] .service-card-modern:focus-visible {
+  background: #131f29;
+}
+
+html[data-theme="dark"] .service-card-title {
+  color: #f1f5f8;
+}
+
+html[data-theme="dark"] .service-card-modern:hover .service-card-title,
+html[data-theme="dark"] .service-card-modern:focus-visible .service-card-title {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .doctors .team-member {
+  background: #131f29;
+  border: 1px solid #263a4a;
+}
+
+html[data-theme="dark"] .doctors .team-member h4,
+html[data-theme="dark"] .doctors .team-member p {
+  color: #f1f5f8;
+}
+
+html[data-theme="dark"] .news-card {
+  background: #131f29;
+  border: 1px solid #263a4a;
+}
+
+html[data-theme="dark"] .news-card h3 {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .news-card p {
+  color: #d6e0e8;
+}
+
+/* ---------- Các mục sáng khác: nền xanh đen xen kẽ nhẹ, thẻ nổi hơn nền ---------- */
+html[data-theme="dark"] .customer-services {
+  background: linear-gradient(180deg, #0f1a22 0%, #10202a 100%);
+}
+
+html[data-theme="dark"] .departments-section {
+  background: #0f1720;
+}
+
+html[data-theme="dark"] .testimonials {
+  background: linear-gradient(180deg, #0f1720 0%, #112029 100%);
+}
+
+html[data-theme="dark"] .review-bubble {
+  background: #17232d;
+  border: 1px solid #263a4a;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] .review-bubble p,
+html[data-theme="dark"] .review-author-info strong {
+  color: #f1f5f8;
+}
+
+html[data-theme="dark"] .review-author-info span {
+  color: #a9bac8;
+}
+
+html[data-theme="dark"] .about-page .about-intro-section {
+  background: linear-gradient(180deg, #10241b 0%, #0f1720 100%);
+}
+
+html[data-theme="dark"] .about-page .treatment-methods-section,
+html[data-theme="dark"] .about-page .facilities-section {
+  background: #111c26;
+}
+
+html[data-theme="dark"] .about-page .activities-section {
+  background: #0f1720;
+}
+
+html[data-theme="dark"] .about-page .department-card,
+html[data-theme="dark"] .about-page .treatment-card {
+  background: #17232d;
+  border-color: #263a4a;
+}
+
+html[data-theme="dark"] .about-page .section-title,
+html[data-theme="dark"] .about-page .about-heading,
+html[data-theme="dark"] .about-page .dept-title,
+html[data-theme="dark"] .about-page .treatment-title {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .about-page .intro-text,
+html[data-theme="dark"] .about-page .dept-description,
+html[data-theme="dark"] .about-page .treatment-description {
+  color: #d6e0e8;
+}
+
+html[data-theme="dark"] .contact {
+  background: #0f1720;
+}
+
+/*--------------------------------------------------------------
+# Mục Liên hệ với chúng tôi (cuối trang): bản đồ tối đi (đảo sáng/tối), ô nhập và chú thích bản đồ hài hòa với nền tối.
+--------------------------------------------------------------*/
+html[data-theme="dark"] .contact-map-section iframe {
+  filter: invert(0.92) hue-rotate(180deg) brightness(0.95) contrast(0.92);
+}
+
+html[data-theme="dark"] .contact-map-caption {
+  background: rgba(15, 23, 32, 0.92);
+  color: #eef3f7;
+  border: 1px solid #2a3e4d;
+}
+
+html[data-theme="dark"] .contact-map-caption strong,
+html[data-theme="dark"] .contact-map-caption a {
+  color: #ffc38a;
+}
+
+html[data-theme="dark"] .contact-form input,
+html[data-theme="dark"] .contact-form textarea {
+  background: #1b2733;
+  color: #ffffff;
+  border: 1px solid #2f4757;
+}
+
+html[data-theme="dark"] .contact-form input::placeholder,
+html[data-theme="dark"] .contact-form textarea::placeholder {
+  color: #a9bac8;
+}
+
+html[data-theme="dark"] .contact-form input:focus,
+html[data-theme="dark"] .contact-form textarea:focus {
+  border-color: #00a651;
+  box-shadow: 0 0 0 3px rgba(0, 166, 81, 0.25);
+}
+
+html[data-theme="dark"] .contact-footer-text {
+  color: #e3ebf1;
+}
+
+/* Logo ở dải trên: không có khung nền riêng (trước đây quy tắc tự sinh tô khung tối quanh logo) */
+html[data-theme="dark"] .header-top-wrapper .header-logo {
+  background: transparent;
+  box-shadow: none;
+}
+
+/*--------------------------------------------------------------
+# Tiện ích cho khách hàng (tối): thẻ nổi hơn nền, hiệu ứng rê chuột/đang chọn sáng và có quầng sáng theo màu từng thẻ.
+# (Quy tắc tự sinh trước đây cho nền từng thẻ có độ ưu tiên cao hơn quy tắc hover nên hiệu ứng chuyển màu bị mất.)
+--------------------------------------------------------------*/
+html[data-theme="dark"] .service-card,
+html[data-theme="dark"] .service-card:nth-child(1),
+html[data-theme="dark"] .service-card:nth-child(2),
+html[data-theme="dark"] .service-card:nth-child(3),
+html[data-theme="dark"] .service-card:nth-child(4) {
+  background: #17232d;
+  border: 1px solid #2a4052;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] .service-content h3 {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .service-content p {
+  color: #cfdae3;
+}
+
+html[data-theme="dark"] .service-icon {
+  text-shadow: 0 0 18px currentColor;
+}
+
+html[data-theme="dark"] .service-card:nth-child(1):hover,
+html[data-theme="dark"] .service-card:nth-child(1).active {
+  background: linear-gradient(135deg, #ffa24d 0%, #f58220 100%);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 12px 30px rgba(255, 162, 77, 0.45);
+}
+
+html[data-theme="dark"] .service-card:nth-child(2):hover,
+html[data-theme="dark"] .service-card:nth-child(2).active {
+  background: linear-gradient(135deg, #25d98c 0%, #00a651 100%);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 12px 30px rgba(37, 217, 140, 0.45);
+}
+
+html[data-theme="dark"] .service-card:nth-child(3):hover,
+html[data-theme="dark"] .service-card:nth-child(3).active {
+  background: linear-gradient(135deg, #ff9d6e 0%, #f2703b 100%);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 12px 30px rgba(255, 157, 110, 0.45);
+}
+
+html[data-theme="dark"] .service-card:nth-child(4):hover,
+html[data-theme="dark"] .service-card:nth-child(4).active {
+  background: linear-gradient(135deg, #f7b236 0%, #d9830a 100%);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 12px 30px rgba(247, 178, 54, 0.45);
+}
+
+html[data-theme="dark"] .service-card:hover .service-icon,
+html[data-theme="dark"] .service-card.active .service-icon {
+  text-shadow: none;
+}
+
+html[data-theme="dark"] .service-card:hover .service-content h3,
+html[data-theme="dark"] .service-card.active .service-content h3,
+html[data-theme="dark"] .service-card:hover .service-content p,
+html[data-theme="dark"] .service-card.active .service-content p {
+  color: #ffffff;
+}
+
+/*--------------------------------------------------------------
+# Mục Liên hệ với chúng tôi (tối): bỏ dải đen phía trên và dưới - ảnh và bản đồ liền mạch với mục trước và chân trang.
+--------------------------------------------------------------*/
+html[data-theme="dark"] .contact.section {
+  padding: 0;
+  background: transparent;
+}
+
+/*--------------------------------------------------------------
+# Thanh menu header (tối): xanh lá sẫm pha xanh đen cho hài hòa với dải trên, chữ gần trắng, hover/mục đang chọn xanh bạc hà.
+--------------------------------------------------------------*/
+html[data-theme="dark"] .header-bottom {
+  background: linear-gradient(90deg, #0c3f30 0%, #0e5a40 50%, #0c3f30 100%);
+  border-top: 1px solid rgba(62, 224, 140, 0.18);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.35);
+  --nav-color: #f3f7fa;
+  --nav-hover-color: #8ff0bf;
+}
+
+html[data-theme="dark"] .header-bottom .navmenu>ul>li.highlight>a,
+html[data-theme="dark"] .header-bottom .navmenu>ul>li.highlight>a:focus {
+  color: #ffd58a;
+}
+
+html[data-theme="dark"] .header-bottom .navmenu>ul>li.highlight>a:before {
+  background-color: #ffd58a;
+}

@@ -1,0 +1,4289 @@
+/**
+* Template Name: Hệ thống quản lý phòng khám đa khoa thông minh
+* Based on: Medilab template from bootstrapmade.com
+* Updated: Aug 07 2024 with Bootstrap v5.3.3
+* Author: BootstrapMade.com
+* License: https://bootstrapmade.com/license/
+*/
+
+/*--------------------------------------------------------------
+# Font & Color Variables
+# Help: https://bootstrapmade.com/color-system/
+--------------------------------------------------------------*/
+/* Fonts */
+:root {
+  --default-font: "Karla", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --heading-font: "Karla", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --nav-font: "Karla", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+/* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
+:root {
+  --background-color: #ffffff;
+  /* Background color for the entire website, including individual sections */
+  --default-color: #444444;
+  /* Default color used for the majority of the text content across the entire website */
+  --heading-color: #2c4964;
+  /* Color for headings, subheadings and title throughout the website */
+  --accent-color: #f58220;
+  /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
+  --surface-color: #ffffff;
+  /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
+  --contrast-color: #ffffff;
+  /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
+}
+
+/* Nav Menu Colors - The following color variables are used specifically for the navigation menu. They are separate from the global colors to allow for more customization options */
+:root {
+  --nav-color: #2c4964;
+  /* The default color of the main navmenu links */
+  --nav-hover-color: #f58220;
+  /* Applied to main navmenu links when they are hovered over or active */
+  --nav-mobile-background-color: #ffffff;
+  /* Used as the background color for mobile navigation menu */
+  --nav-dropdown-background-color: #ffffff;
+  /* Used as the background color for dropdown items that appear when hovering over primary navigation items */
+  --nav-dropdown-color: #2c4964;
+  /* Used for navigation links of the dropdown items in the navigation menu. */
+  --nav-dropdown-hover-color: #f58220;
+  /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
+}
+
+/* Color Presets - These classes override global colors when applied to any section or element, providing reuse of the sam color scheme. */
+
+.light-background {
+  --background-color: #fff8f0;
+  --surface-color: #ffffff;
+}
+
+.dark-background {
+  --background-color: #060606;
+  --default-color: #ffffff;
+  --heading-color: #ffffff;
+  --surface-color: #252525;
+  --contrast-color: #ffffff;
+}
+
+/* Smooth scroll */
+:root {
+  scroll-behavior: smooth;
+}
+
+/*--------------------------------------------------------------
+# Container Custom Max Width
+--------------------------------------------------------------*/
+.container,
+.container-sm,
+.container-md,
+.container-lg,
+.container-xl,
+.container-xxl {
+  max-width: 1500px !important;
+}
+
+@media (min-width: 576px) {
+
+  .container,
+  .container-sm {
+    max-width: 1500px !important;
+  }
+}
+
+@media (min-width: 768px) {
+
+  .container,
+  .container-sm,
+  .container-md {
+    max-width: 1500px !important;
+  }
+}
+
+@media (min-width: 992px) {
+
+  .container,
+  .container-sm,
+  .container-md,
+  .container-lg {
+    max-width: 1500px !important;
+  }
+}
+
+@media (min-width: 1200px) {
+
+  .container,
+  .container-sm,
+  .container-md,
+  .container-lg,
+  .container-xl {
+    max-width: 1500px !important;
+  }
+}
+
+@media (min-width: 1400px) {
+
+  .container,
+  .container-sm,
+  .container-md,
+  .container-lg,
+  .container-xl,
+  .container-xxl {
+    max-width: 1500px !important;
+  }
+}
+
+/*--------------------------------------------------------------
+# Page Banner
+--------------------------------------------------------------*/
+.page-banner {
+  background: #f8f9fa;
+  padding: 40px 0;
+  margin-bottom: 50px;
+  border-bottom: 3px solid #f58220;
+}
+
+.page-banner-wrapper {
+  /* Cố định chiều cao để đồng nhất */
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+}
+
+.page-banner-content {
+  width: 100%;
+}
+
+.page-banner .breadcrumb {
+  background: transparent;
+  margin-bottom: 15px;
+  padding: 0;
+  font-size: 14px;
+}
+
+.page-banner .breadcrumb-item {
+  color: #666;
+}
+
+.page-banner .breadcrumb-item a {
+  color: #f58220;
+  text-decoration: none;
+}
+
+.page-banner .breadcrumb-item a:hover {
+  color: #d96d10;
+  text-decoration: underline;
+}
+
+.page-banner .breadcrumb-item.active {
+  color: #2c4964;
+  font-weight: 500;
+}
+
+.page-banner-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #2c4964;
+  margin: 0;
+  text-align: center;
+  text-transform: capitalize;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 767px) {
+  .page-banner {
+    padding: 30px 0;
+    margin-bottom: 30px;
+  }
+
+  .page-banner-title {
+    font-size: 24px;
+  }
+}
+
+/*--------------------------------------------------------------
+# General Styling & Shared Classes
+--------------------------------------------------------------*/
+body {
+  color: var(--default-color);
+  background-color: var(--background-color);
+  font-family: var(--default-font);
+}
+
+a {
+  color: var(--accent-color);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+a:hover {
+  color: color-mix(in srgb, var(--accent-color), transparent 25%);
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--heading-color);
+  font-family: var(--heading-font);
+}
+
+/* Pulsating Play Button
+------------------------------*/
+.pulsating-play-btn {
+  width: 94px;
+  height: 94px;
+  background: radial-gradient(var(--accent-color) 50%, color-mix(in srgb, var(--accent-color), transparent 75%) 52%);
+  border-radius: 50%;
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+
+.pulsating-play-btn:before {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  animation-delay: 0s;
+  animation: pulsate-play-btn 2s;
+  animation-direction: forwards;
+  animation-iteration-count: infinite;
+  animation-timing-function: steps;
+  opacity: 1;
+  border-radius: 50%;
+  border: 5px solid color-mix(in srgb, var(--accent-color), transparent 30%);
+  top: -15%;
+  left: -15%;
+  background: rgba(198, 16, 0, 0);
+}
+
+.pulsating-play-btn:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translateX(-40%) translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-left: 15px solid #fff;
+  z-index: 100;
+  transition: all 400ms cubic-bezier(0.55, 0.055, 0.675, 0.19);
+}
+
+.pulsating-play-btn:hover:before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translateX(-40%) translateY(-50%);
+  width: 0;
+  height: 0;
+  border: none;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-left: 15px solid #fff;
+  z-index: 200;
+  animation: none;
+  border-radius: 0;
+}
+
+.pulsating-play-btn:hover:after {
+  border-left: 15px solid var(--accent-color);
+  transform: scale(20);
+}
+
+@keyframes pulsate-play-btn {
+  0% {
+    transform: scale(0.6, 0.6);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1, 1);
+    opacity: 0;
+  }
+}
+
+/* PHP Email Form Messages
+------------------------------*/
+.php-email-form .error-message {
+  display: none;
+  background: #df1529;
+  color: #ffffff;
+  text-align: left;
+  padding: 15px;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.php-email-form .sent-message {
+  display: none;
+  color: #ffffff;
+  background: #059652;
+  text-align: center;
+  padding: 15px;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.php-email-form .loading {
+  display: none;
+  background: var(--surface-color);
+  text-align: center;
+  padding: 15px;
+  margin-bottom: 24px;
+}
+
+.php-email-form .loading:before {
+  content: "";
+  display: inline-block;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  margin: 0 10px -6px 0;
+  border: 3px solid var(--accent-color);
+  border-top-color: var(--surface-color);
+  animation: php-email-form-loading 1s linear infinite;
+}
+
+@keyframes php-email-form-loading {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/*--------------------------------------------------------------
+# Global Header
+--------------------------------------------------------------*/
+.header {
+  color: var(--default-color);
+  transition: all 0.5s;
+  z-index: 997;
+  background-color: #ffffff;
+  box-shadow: 0 2px 30px rgba(245, 130, 32, 0.06);
+}
+
+.header-top-wrapper {
+  /* border-bottom: 1px solid #e5ecf6; */
+  background-color: #ffffff;
+}
+
+.header-top-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--accent-color);
+}
+
+.header-top-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.header-logo img {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+}
+
+.header-search {
+  display: flex;
+  align-items: center;
+  background: #f2f6fb;
+  /* border-radius: 999px; */
+  padding: 6px 18px 6px 18px;
+  min-width: 350px;
+  border: 1px solid transparent;
+  transition: border-color 0.2s ease;
+  position: relative;
+  height: 50px;
+}
+
+.header-search:focus-within {
+  border-color: #f58220;
+}
+
+.header-search input {
+  border: none;
+  background: transparent;
+  outline: none;
+  flex: 1;
+  font-size: 14px;
+  color: #333333;
+}
+
+.header-search input::placeholder {
+  color: #9aa7bd;
+  font-size: 14px;
+}
+
+.header-search button {
+  width: 50px;
+  height: 50px;
+  /* border-radius: 999px; */
+  border: none;
+  background: #f58220;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  position: absolute;
+  right: 0;
+}
+
+.header-search button:hover {
+  background: #d96d10;
+}
+
+.header-top-right {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+}
+
+.header-info-group {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.header-info-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  /* margin-left: 20px; */
+}
+
+.header-info-item .info-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #fff1e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f58220;
+  font-size: 18px;
+}
+
+.header-info-item .info-label {
+  display: block;
+  font-size: 13px;
+  color: #6b7a99;
+  margin-bottom: 2px;
+  text-transform: capitalize;
+  letter-spacing: 0.4px;
+}
+
+.header-info-item .info-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a2b49;
+  text-decoration: none;
+}
+
+.header-info-item .info-value:hover {
+  color: #f58220;
+}
+
+.header-action-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid #ffd9b3;
+  background: #ffffff;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a2b49;
+}
+
+.lang-switch i {
+  font-size: 12px;
+}
+
+.lang-flag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ff1744;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.auth-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #1a2b49;
+}
+
+.auth-links a {
+  color: var(--accent-color);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  font-size: 18px;
+}
+
+.auth-links a:hover {
+  color: #f58220;
+}
+
+.auth-links .divider {
+  color: #d0d8e5;
+}
+
+.auth-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.auth-actions .chat-icon-btn,
+.auth-actions .notification-bell-btn {
+  transform: scale(0.92);
+}
+
+.user-dropdown-container {
+  position: relative;
+}
+
+.user-info-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  font-weight: 600;
+  cursor: pointer;
+  color: #1a2b49;
+  font-size: 18px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  transition: background-color 0.2s ease;
+}
+
+.user-info-btn.hovered,
+.user-info-btn:hover {
+  background: #fff8f0;
+}
+
+.user-info-btn i {
+  font-size: 16px;
+}
+
+.user-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 220px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(15, 76, 129, 0.12);
+  overflow: hidden;
+  z-index: 1000;
+}
+
+.user-dropdown a,
+.user-dropdown button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border: none;
+  background: none;
+  font-size: 14px;
+  color: #1a2b49;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.user-dropdown button {
+  color: #d32f2f;
+}
+
+.user-dropdown a:hover,
+.user-dropdown button:hover {
+  background: #fff8f0;
+}
+
+.header-search-mobile {
+  padding: 0 0 18px 0;
+}
+
+.header-bottom {
+  background: #ffffff;
+  /* border-bottom: 2px solid #d96d10; */
+}
+
+.header-bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  position: relative;
+  max-width: 1200px !important;
+}
+
+.header-bottom .navmenu {
+  flex: 1;
+}
+
+.header-booking-btn {
+  padding: 10px 24px;
+  background: #f58220;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.header-booking-btn:hover {
+  background: #d96d10;
+}
+
+.scrolled .header {
+  box-shadow: 0 4px 24px rgba(245, 130, 32, 0.15);
+}
+
+@media (max-width: 1400px) {
+  .header-top-right {
+    gap: 50px;
+  }
+
+  .header-info-group {
+    gap: 30px;
+  }
+
+  .header-search {
+    min-width: 350px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .header-top-right {
+    gap: 30px;
+  }
+
+  .header-info-group {
+    gap: 20px;
+  }
+
+  .header-search {
+    min-width: 300px;
+  }
+
+  .header-info-item .info-content {
+    font-size: 12px;
+  }
+
+  .header-info-item .info-value {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 991px) {
+  .header-top-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 16px 0;
+  }
+
+  .header-top-left {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .header-top-right {
+    width: 100%;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .header-action-group {
+    margin-left: auto;
+  }
+
+  .header-bottom {
+    position: relative;
+  }
+
+  .header-search {
+    min-width: 300px;
+  }
+}
+
+@media (max-width: 767px) {
+  .header-top-left {
+    justify-content: center;
+    flex-direction: row;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .header-top-right {
+    justify-content: flex-end;
+    flex-direction: row;
+    gap: 12px;
+    flex-wrap: nowrap;
+  }
+
+  .auth-links {
+    font-size: 14px;
+  }
+
+  .header-search {
+    min-width: 100%;
+    width: 100%;
+  }
+
+  .header-search-mobile {
+    width: 100%;
+  }
+
+  .header-info-group {
+    gap: 20px;
+  }
+
+  .header-action-group {
+    margin-left: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .header-logo {
+    flex-shrink: 0;
+  }
+
+  .header-logo img {
+    height: 50px;
+  }
+
+  .user-info-btn span {
+    display: none;
+  }
+
+  .notification-bell-btn {
+    padding: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .header-top-inner {
+    padding: 12px 0;
+  }
+
+  .header-logo img {
+    height: 45px;
+  }
+
+  .header-search {
+    height: 45px;
+  }
+
+  .header-search button {
+    width: 45px;
+    height: 45px;
+  }
+
+  .auth-links {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .user-info-btn {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+
+  .user-info-btn i {
+    font-size: 14px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Navigation Menu
+--------------------------------------------------------------*/
+/* Desktop Navigation */
+@media (min-width: 1200px) {
+  .mobile-nav-toggle {
+    display: none !important;
+  }
+
+  .navmenu {
+    padding: 0;
+  }
+
+  .navmenu ul {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 6px;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .navmenu li {
+    position: relative;
+  }
+
+  .navmenu>ul>li {
+    white-space: nowrap;
+    padding: 15px 10px;
+  }
+
+  .navmenu>ul>li:last-child {
+    padding-right: 0;
+  }
+
+  .navmenu a,
+  .navmenu a:focus {
+    color: var(--nav-color);
+    font-size: 16px;
+    padding: 0 2px;
+    font-family: var(--nav-font);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    white-space: nowrap;
+    transition: 0.3s;
+    position: relative;
+  }
+
+  .navmenu>ul>li.highlight>a,
+  .navmenu>ul>li.highlight>a:focus {
+    color: #d32f2f;
+    font-weight: 700;
+  }
+
+  .navmenu>ul>li.highlight>a:before {
+    background-color: #d32f2f;
+  }
+
+  .navmenu a i,
+  .navmenu a:focus i {
+    font-size: 12px;
+    line-height: 0;
+    margin-left: 5px;
+    transition: 0.3s;
+  }
+
+  .navmenu>ul>li>a:before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: -6px;
+    left: 0;
+    background-color: var(--nav-hover-color);
+    visibility: hidden;
+    width: 0px;
+    transition: all 0.3s ease-in-out 0s;
+  }
+
+  .navmenu a:hover:before,
+  .navmenu li:hover>a:before,
+  .navmenu .active:before {
+    visibility: visible;
+    width: 100%;
+  }
+
+  .navmenu li:hover>a,
+  .navmenu .active,
+  .navmenu .active:focus {
+    color: var(--nav-hover-color);
+  }
+
+  .navmenu .dropdown ul {
+    margin: 0;
+    padding: 10px 0;
+    background: var(--nav-dropdown-background-color);
+    display: block;
+    position: absolute;
+    visibility: hidden;
+    left: 14px;
+    top: 130%;
+    opacity: 0;
+    transition: 0.3s;
+    border-radius: 4px;
+    z-index: 99;
+    box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  .navmenu .dropdown ul li {
+    min-width: 200px;
+  }
+
+  .navmenu .dropdown ul a {
+    padding: 10px 20px;
+    font-size: 15px;
+    text-transform: none;
+    color: var(--nav-dropdown-color);
+  }
+
+  .navmenu .dropdown ul a i {
+    font-size: 12px;
+  }
+
+  .navmenu .dropdown ul a:hover,
+  .navmenu .dropdown ul .active:hover,
+  .navmenu .dropdown ul li:hover>a {
+    color: var(--nav-dropdown-hover-color);
+  }
+
+  .navmenu .dropdown:hover>ul {
+    opacity: 1;
+    top: 100%;
+    visibility: visible;
+  }
+
+  .navmenu .dropdown .dropdown ul {
+    top: 0;
+    left: -90%;
+    visibility: hidden;
+  }
+
+  .navmenu .dropdown .dropdown:hover>ul {
+    opacity: 1;
+    top: 0;
+    left: -100%;
+    visibility: visible;
+  }
+}
+
+@media (min-width: 1400px) {
+  .navmenu>ul>li {
+    padding: 15px 14px;
+  }
+
+  .navmenu a,
+  .navmenu a:focus {
+    font-size: 18px;
+  }
+}
+
+/* Mobile Navigation */
+@media (max-width: 1199px) {
+  .mobile-nav-toggle {
+    display: block !important;
+    color: var(--nav-color);
+    font-size: 28px;
+    line-height: 0;
+    cursor: pointer;
+    transition: color 0.3s;
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 9999;
+    padding: 10px;
+  }
+
+  .navmenu {
+    padding: 0;
+    z-index: 9997;
+  }
+
+  .header-bottom-inner {
+    position: relative;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+  }
+
+  .navmenu ul {
+    display: none;
+    list-style: none;
+    position: absolute;
+    inset: 60px 20px 20px 20px;
+    padding: 10px 0;
+    margin: 0;
+    border-radius: 6px;
+    background-color: var(--nav-mobile-background-color);
+    border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+    box-shadow: none;
+    overflow-y: auto;
+    transition: 0.3s;
+    z-index: 9998;
+    flex-direction: column;
+    gap: 0;
+    justify-content: flex-start;
+    width: auto;
+  }
+
+  .navmenu a,
+  .navmenu a:focus {
+    color: var(--nav-dropdown-color);
+    padding: 10px 20px;
+    font-family: var(--nav-font);
+    font-size: 17px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    white-space: nowrap;
+    transition: 0.3s;
+  }
+
+  .navmenu a i,
+  .navmenu a:focus i {
+    font-size: 12px;
+    line-height: 0;
+    margin-left: 5px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: 0.3s;
+    background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
+  }
+
+  .navmenu a i:hover,
+  .navmenu a:focus i:hover {
+    background-color: var(--accent-color);
+    color: var(--contrast-color);
+  }
+
+  .navmenu a:hover,
+  .navmenu .active,
+  .navmenu .active:focus {
+    color: var(--nav-dropdown-hover-color);
+  }
+
+  .navmenu .active i,
+  .navmenu .active:focus i {
+    background-color: var(--accent-color);
+    color: var(--contrast-color);
+    transform: rotate(180deg);
+  }
+
+  .navmenu .dropdown ul {
+    position: static;
+    display: none;
+    z-index: 99;
+    padding: 10px 0;
+    margin: 10px 20px;
+    background-color: var(--nav-dropdown-background-color);
+    transition: all 0.5s ease-in-out;
+  }
+
+  .navmenu .dropdown ul ul {
+    background-color: rgba(33, 37, 41, 0.1);
+  }
+
+  .navmenu .dropdown>.dropdown-active {
+    display: block;
+    background-color: rgba(33, 37, 41, 0.03);
+  }
+
+  .navmenu.mobile-nav-active {
+    position: fixed;
+    overflow: hidden;
+    inset: 0;
+    background: rgba(33, 37, 41, 0.8);
+    transition: 0.3s;
+    z-index: 9998;
+  }
+
+  .navmenu.mobile-nav-active .mobile-nav-toggle {
+    color: #fff;
+    position: fixed;
+    font-size: 32px;
+    top: 15px;
+    right: 15px;
+    margin-right: 0;
+    z-index: 9999;
+  }
+
+  .navmenu.mobile-nav-active>ul {
+    display: block;
+  }
+}
+
+/*--------------------------------------------------------------
+# Global Footer
+--------------------------------------------------------------*/
+/* Header cố định khi cuộn: header dính mép trên với top âm đúng bằng chiều cao dải trên (Header.jsx đo và đặt
+   --header-top-h). Dải trên cuộn đi theo trang một cách tự nhiên, chỉ thanh điều hướng ở lại. Không đổi bố cục
+   khi cuộn nên không còn vòng lặp co/giãn gây nhấp nháy ở đầu trang. */
+.header {
+  position: sticky;
+  top: calc(-1 * var(--header-top-h, 97px));
+}
+
+/* Header: thanh điều hướng màu xanh lá đậm, chữ trắng, nhấn vàng cam như footer.
+   Dải trên (logo, tìm kiếm, liên hệ) giữ nền trắng để logo chữ tối vẫn rõ. Chỉ áp cho màn hình desktop; menu di động giữ nguyên. */
+@media (min-width: 1200px) {
+  .header-bottom {
+    background: #00a651;
+    --nav-color: #ffffff;
+    --nav-hover-color: hsl(39 94% 57%);
+  }
+
+  .header-bottom .navmenu>ul>li.highlight>a,
+  .header-bottom .navmenu>ul>li.highlight>a:focus {
+    color: hsl(39 94% 57%);
+  }
+
+  .header-bottom .navmenu>ul>li.highlight>a:before {
+    background-color: hsl(39 94% 57%);
+  }
+
+  .header-bottom .header-booking-btn {
+    background: hsl(39 94% 57%);
+    color: #1a2b49;
+  }
+
+  .header-bottom .header-booking-btn:hover {
+    background: hsl(39 100% 41%);
+    color: #ffffff;
+  }
+}
+
+/* Footer: bảng màu tối (nền xám đậm chuyển đen, chữ trắng, nhấn vàng cam) */
+.footer {
+  --clr-accent-300: hsl(39 94% 57%);
+  --clr-accent-400: hsl(39 100% 41%);
+  --clr-neutal-100: hsl(0 0% 100%);
+  --clr-neutal-800: hsl(0 0% 20%);
+  color: var(--clr-neutal-100);
+  background-color: var(--clr-neutal-800);
+  background-image: linear-gradient(var(--clr-neutal-800), black);
+  border-top: 1px solid var(--clr-accent-400);
+  font-size: 14px;
+  position: relative;
+}
+
+.footer a {
+  color: var(--clr-neutal-100);
+}
+
+.footer a:hover {
+  color: var(--clr-accent-300);
+}
+
+.footer h4 {
+  color: var(--clr-accent-300);
+}
+
+.footer .footer-top {
+  padding-top: 50px;
+}
+
+.footer .footer-about .logo {
+  line-height: 1;
+  margin-bottom: 25px;
+}
+
+.footer .footer-about .logo img {
+  max-height: 40px;
+  margin-right: 6px;
+}
+
+.footer .footer-about .logo span {
+  color: var(--clr-neutal-100);
+  font-family: var(--default-font);
+  font-size: clamp(16px, 4.6vw, 20px);
+  white-space: nowrap;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.footer .footer-about p {
+  font-size: 14px;
+  font-family: var(--default-font);
+}
+
+.footer .social-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--clr-neutal-100), transparent 50%);
+  font-size: 16px;
+  color: var(--clr-neutal-100);
+  margin-right: 10px;
+  transition: 0.3s;
+}
+
+.footer .social-links a:hover {
+  color: var(--clr-accent-300);
+  border-color: var(--clr-accent-300);
+}
+
+.footer h4 {
+  font-size: 16px;
+  font-weight: bold;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.footer .footer-links {
+  margin-bottom: 30px;
+}
+
+.footer .footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer .footer-links ul i {
+  padding-right: 2px;
+  font-size: 12px;
+  line-height: 0;
+}
+
+.footer .footer-links ul li {
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+}
+
+.footer .footer-links ul li:first-child {
+  padding-top: 0;
+}
+
+.footer .footer-links ul a {
+  color: color-mix(in srgb, var(--clr-neutal-100), transparent 20%);
+  display: inline-block;
+  line-height: 1;
+}
+
+.footer .footer-links ul a:hover {
+  color: var(--clr-accent-300);
+}
+
+.footer .footer-contact p {
+  margin-bottom: 5px;
+}
+
+.footer .copyright {
+  padding-top: 25px;
+  padding-bottom: 25px;
+  border-top: 1px solid color-mix(in srgb, var(--clr-neutal-100), transparent 85%);
+}
+
+.footer .copyright p {
+  margin-bottom: 0;
+}
+
+.footer .credits {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+/*--------------------------------------------------------------
+# Preloader
+--------------------------------------------------------------*/
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  overflow: hidden;
+  background: var(--background-color);
+  transition: all 0.6s ease-out;
+}
+
+#preloader:before {
+  content: "";
+  position: fixed;
+  top: calc(50% - 30px);
+  left: calc(50% - 30px);
+  border: 6px solid #ffffff;
+  border-color: var(--accent-color) transparent var(--accent-color) transparent;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: animate-preloader 1s linear infinite;
+}
+
+@keyframes animate-preloader {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/*--------------------------------------------------------------
+# Scroll Top Button
+--------------------------------------------------------------*/
+.scroll-top {
+  position: fixed;
+  visibility: hidden;
+  opacity: 0;
+  left: 15px;
+  bottom: 15px;
+  z-index: 99999;
+  background-color: var(--accent-color);
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  transition: all 0.4s;
+}
+
+.scroll-top i {
+  font-size: 24px;
+  color: var(--contrast-color);
+  line-height: 0;
+}
+
+.scroll-top:hover {
+  background-color: color-mix(in srgb, var(--accent-color), transparent 20%);
+  color: var(--contrast-color);
+}
+
+.scroll-top.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Trang chủ: nút chỉ hiện khi đã cuộn xuống, trượt từ dưới lên về đúng vị trí cũ (trái-dưới), nền xanh lá như thanh header.
+   Khi ẩn: nằm thấp hơn 60px và mờ; visibility đổi sau khi hiệu ứng trượt kết thúc để không bấm nhầm lúc ẩn. */
+.scroll-top.scroll-top-home {
+  background-color: #00a651;
+  transform: translateY(60px);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, visibility 0s linear 0.45s, background-color 0.2s;
+}
+
+.scroll-top.scroll-top-home:hover {
+  background-color: #008f45;
+}
+
+.scroll-top.scroll-top-home.active {
+  transform: translateY(0);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, visibility 0s, background-color 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-top.scroll-top-home,
+  .scroll-top.scroll-top-home.active {
+    transition: opacity 0.2s ease, visibility 0s;
+  }
+}
+
+/*--------------------------------------------------------------
+# Disable aos animation delay on mobile devices
+--------------------------------------------------------------*/
+@media screen and (max-width: 768px) {
+  [data-aos-delay] {
+    transition-delay: 0 !important;
+  }
+}
+
+/*--------------------------------------------------------------
+# Global Page Titles & Breadcrumbs
+--------------------------------------------------------------*/
+.page-title {
+  color: var(--default-color);
+  background-color: var(--background-color);
+  position: relative;
+}
+
+.page-title .heading {
+  padding: 80px 0;
+  border-top: 1px solid color-mix(in srgb, var(--accent-color), transparent 80%);
+}
+
+.page-title .heading h1 {
+  font-size: 38px;
+  font-weight: 700;
+}
+
+.page-title nav {
+  background-color: color-mix(in srgb, var(--accent-color), transparent 94%);
+  padding: 20px 0;
+}
+
+.page-title nav ol {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.page-title nav ol li+li {
+  padding-left: 10px;
+}
+
+.page-title nav ol li+li::before {
+  content: "/";
+  display: inline-block;
+  padding-right: 10px;
+  color: color-mix(in srgb, var(--default-color), transparent 70%);
+}
+
+/*--------------------------------------------------------------
+# Global Sections
+--------------------------------------------------------------*/
+section,
+.section {
+  color: var(--default-color);
+  background-color: var(--background-color);
+  scroll-margin-top: 72px;
+  overflow: clip;
+}
+
+.section {
+  padding: 60px 0;
+}
+
+/* Section có PageBanner thì không cần padding-top */
+.section.has-page-banner {
+  padding-top: 0;
+}
+
+/* Wrapper cho page có PageBanner riêng */
+.page-with-banner .section {
+  padding-top: 0;
+}
+
+@media (max-width: 1199px) {
+
+  section,
+  .section {
+    scroll-margin-top: 60px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Global Section Titles
+--------------------------------------------------------------*/
+.section-title {
+  text-align: center;
+  padding-bottom: 10px;
+  position: relative;
+}
+
+.section-title h2 {
+  font-size: 32px;
+  font-weight: 500;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  position: relative;
+}
+
+.section-title h2:before {
+  content: "";
+  position: absolute;
+  display: block;
+  width: 160px;
+  height: 1px;
+  background: color-mix(in srgb, var(--default-color), transparent 60%);
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  margin: auto;
+}
+
+.section-title h2::after {
+  content: "";
+  position: absolute;
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--accent-color);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: auto;
+}
+
+.section-title p {
+  margin-bottom: 0;
+}
+
+/*--------------------------------------------------------------
+# Hero Section
+--------------------------------------------------------------*/
+.hero {
+  width: 100%;
+  min-height: calc(calc(100vh * var(--vh-fix)) - 112px);
+  padding: 80px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.hero .container {
+  z-index: 3;
+}
+
+.hero .welcome h2 {
+  margin: 0;
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.hero .welcome p {
+  font-size: 24px;
+  margin: 0;
+}
+
+.hero .content {
+  margin-top: 40px;
+}
+
+.hero .content .why-box {
+  color: var(--contrast-color);
+  background: var(--accent-color);
+  padding: 30px;
+  border-radius: 4px;
+}
+
+.hero .content .why-box h3 {
+  color: var(--contrast-color);
+  font-weight: 700;
+  font-size: 34px;
+  margin-bottom: 30px;
+}
+
+.hero .content .why-box p {
+  margin-bottom: 30px;
+}
+
+.hero .content .why-box .more-btn {
+  color: var(--contrast-color);
+  background: color-mix(in srgb, var(--contrast-color), transparent 80%);
+  display: inline-block;
+  padding: 6px 30px 8px 30px;
+  border-radius: 50px;
+  transition: all ease-in-out 0.4s;
+}
+
+.hero .content .why-box .more-btn i {
+  font-size: 14px;
+}
+
+.hero .content .why-box .more-btn:hover {
+  background: var(--surface-color);
+  color: var(--accent-color);
+}
+
+.hero .content .icon-box {
+  text-align: center;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface-color), transparent 20%);
+  box-shadow: 0px 2px 15px rgba(0, 0, 0, 0.1);
+  padding: 40px 30px;
+  width: 100%;
+}
+
+.hero .content .icon-box i {
+  font-size: 40px;
+  color: var(--accent-color);
+}
+
+.hero .content .icon-box h4 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 10px 0 20px 0;
+}
+
+.hero .content .icon-box p {
+  font-size: 15px;
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+}
+
+/*--------------------------------------------------------------
+# About Section
+--------------------------------------------------------------*/
+.about .content h3 {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.about .content ul {
+  list-style: none;
+  padding: 0;
+}
+
+.about .content ul li {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 40px;
+}
+
+.about .content ul i {
+  flex-shrink: 0;
+  font-size: 48px;
+  color: var(--accent-color);
+  margin-right: 20px;
+}
+
+.about .content ul h5 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.about .content ul p {
+  font-size: 15px;
+}
+
+.about .content p:last-child {
+  margin-bottom: 0;
+}
+
+.about .pulsating-play-btn {
+  position: absolute;
+  left: calc(50% - 47px);
+  top: calc(50% - 47px);
+}
+
+/*--------------------------------------------------------------
+# Stats Section
+--------------------------------------------------------------*/
+.stats i {
+  color: var(--contrast-color);
+  background-color: var(--accent-color);
+  box-shadow: 0px 2px 25px rgba(0, 0, 0, 0.1);
+  width: 54px;
+  height: 54px;
+  font-size: 24px;
+  border-radius: 50px;
+  border: 2px solid var(--background-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.stats .stats-item {
+  background-color: var(--surface-color);
+  margin-top: -27px;
+  padding: 30px 30px 25px 30px;
+  width: 100%;
+  position: relative;
+  text-align: center;
+  box-shadow: 0px 2px 35px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  z-index: 0;
+}
+
+.stats .stats-item span {
+  font-size: 32px;
+  display: block;
+  margin: 10px 0;
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+.stats .stats-item p {
+  padding: 0;
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: 16px;
+}
+
+/*--------------------------------------------------------------
+# Services Section
+--------------------------------------------------------------*/
+.services {
+  background: #f8f9fa;
+  padding: 80px 0;
+}
+
+.services .section-header {
+  text-align: left;
+  margin-bottom: 50px;
+}
+
+.services .section-header h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #2c3e50;
+  position: relative;
+  padding-bottom: 15px;
+  letter-spacing: -0.5px;
+  text-transform: capitalize;
+}
+
+.services .section-header h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, #f58220 0%, #00a651 100%);
+  border-radius: 2px;
+}
+
+.services .service-item {
+  background-color: var(--surface-color);
+  text-align: center;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 85%);
+  padding: 80px 20px;
+  transition: all ease-in-out 0.3s;
+  height: 100%;
+  border-radius: 12px;
+}
+
+.services .service-item .icon {
+  margin: 0 auto;
+  width: 64px;
+  height: 64px;
+  background: var(--accent-color);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  transition: 0.3s;
+  transform-style: preserve-3d;
+}
+
+.services .service-item .service-image {
+  margin: 0 auto 20px;
+  width: 100%;
+  /* max-width: 300px; */
+  height: 200px;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.services .service-item .service-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.services .service-item:hover .service-image img {
+  transform: scale(1.05);
+}
+
+
+.services .service-item .icon i {
+  color: var(--contrast-color);
+  font-size: 28px;
+  transition: ease-in-out 0.3s;
+}
+
+.services .service-item .icon::before {
+  position: absolute;
+  content: "";
+  left: -8px;
+  top: -8px;
+  height: 100%;
+  width: 100%;
+  background: color-mix(in srgb, var(--accent-color), transparent 80%);
+  border-radius: 5px;
+  transition: all 0.3s ease-out 0s;
+  transform: translateZ(-1px);
+}
+
+.services .service-item h3 {
+  font-weight: 700;
+  margin: 10px 0 10px 0;
+  font-size: 22px;
+  min-height: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.services .service-item p {
+  line-height: 24px;
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+.service-item {
+  padding: 0 !important;
+}
+
+.service-image {
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+/* 
+.services .service-item:hover {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+} */
+
+/* .services .service-item:hover .icon {
+  background: var(--surface-color);
+}
+
+.services .service-item:hover .icon i {
+  color: var(--accent-color);
+}
+
+.services .service-item:hover .icon::before {
+  background: color-mix(in srgb, var(--background-color), transparent 70%);
+}
+
+.services .service-item:hover h3,
+.services .service-item:hover p {
+  color: var(--contrast-color);
+} */
+
+/*--------------------------------------------------------------
+# Modern Service Card
+--------------------------------------------------------------*/
+.service-card-modern {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.service-card-modern:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Logo Badge */
+.service-card-logo {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: rgba(255, 255, 255, 0.95);
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+
+.service-card-logo i {
+  font-size: 24px;
+  color: #f58220;
+}
+
+/* Image Section with Icon */
+.service-card-image {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fff1e0 0%, #ffd9b3 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.service-card-modern:hover .service-card-image img {
+  transform: scale(1.1);
+}
+
+/* Icon Wrapper for services without image */
+.service-card-icon-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-card-icon {
+  width: 120px;
+  height: 120px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.service-card-icon i {
+  font-size: 60px;
+  color: #f58220;
+}
+
+/* Content Section */
+.service-card-body {
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.service-card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 12px;
+  line-height: 1.4;
+  min-height: 50px;
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.service-card-description {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  flex: 1;
+  display: -webkit-box;
+  line-clamp: 3;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Action Buttons */
+.service-card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.btn-service-book,
+.btn-service-detail {
+  flex: 1;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn-service-book {
+  background: #f58220;
+  color: white;
+}
+
+.btn-service-book:hover {
+  background: #d96d10;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(245, 130, 32, 0.3);
+}
+
+.btn-service-detail {
+  background: transparent;
+  color: #2c3e50;
+  border: 1px solid #e0e0e0;
+}
+
+.btn-service-detail:hover {
+  background: #f5f5f5;
+  border-color: #d0d0d0;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .service-card-image {
+    height: 240px;
+  }
+
+  .service-card-icon {
+    width: 100px;
+    height: 100px;
+  }
+
+  .service-card-icon i {
+    font-size: 50px;
+  }
+}
+
+@media (max-width: 767px) {
+  .service-card-image {
+    height: 220px;
+  }
+
+  .service-card-body {
+    padding: 20px;
+  }
+
+  .service-card-actions {
+    flex-direction: column;
+  }
+
+  .service-card-icon {
+    width: 90px;
+    height: 90px;
+  }
+
+  .service-card-icon i {
+    font-size: 45px;
+  }
+}
+
+/* Service Card — lưới viền mảnh: ảnh ở trên, tên dịch vụ ở giữa; rê chuột hoặc focus thì cả ô đổi sang xanh lá, chữ trắng.
+   Cả thẻ bấm được (đi tới trang chi tiết như nút cũ); mô tả và hai nút cũ được ẩn khỏi giao diện, không đổi hành vi. */
+.services .row.gy-4 {
+  --bs-gutter-x: 0;
+  --bs-gutter-y: 0;
+  margin: 0;
+  background: #ffffff;
+  border-top: 1px solid #e3e3e3;
+  border-left: 1px solid #e3e3e3;
+}
+
+.services .row.gy-4 > [class*="col-"] {
+  padding: 0;
+  margin-bottom: 0 !important;
+}
+
+.service-card-modern {
+  background: #ffffff;
+  border-radius: 0;
+  box-shadow: none;
+  border-right: 1px solid #e3e3e3;
+  border-bottom: 1px solid #e3e3e3;
+  padding: 16px 16px 0;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.service-card-modern:hover,
+.service-card-modern:focus-visible {
+  transform: none;
+  box-shadow: none;
+  background: #00a651;
+  outline: none;
+}
+
+.service-card-logo,
+.service-card-description,
+.service-card-actions {
+  display: none;
+}
+
+.service-card-image {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+}
+
+.service-card-modern:hover .service-card-image img,
+.service-card-modern:focus-visible .service-card-image img {
+  transform: scale(1.05);
+}
+
+.service-card-body {
+  padding: 18px 8px 26px;
+}
+
+.service-card-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #333333;
+  text-align: center;
+  transition: color 0.3s ease;
+}
+
+.service-card-modern:hover .service-card-title,
+.service-card-modern:focus-visible .service-card-title {
+  color: #ffffff;
+}
+
+@media (max-width: 991px) {
+  .service-card-image {
+    height: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .service-card-image {
+    height: auto;
+  }
+}
+
+/*--------------------------------------------------------------
+# Appointment Section
+--------------------------------------------------------------*/
+.appointment .php-email-form {
+  width: 100%;
+}
+
+.appointment .php-email-form .form-group {
+  padding-bottom: 8px;
+}
+
+.appointment .php-email-form input,
+.appointment .php-email-form textarea,
+.appointment .php-email-form select {
+  color: var(--default-color);
+  background-color: transparent;
+  border-color: color-mix(in srgb, var(--default-color), transparent 80%);
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 14px;
+  padding: 10px !important;
+}
+
+.appointment .php-email-form input:focus,
+.appointment .php-email-form textarea:focus,
+.appointment .php-email-form select:focus {
+  border-color: var(--accent-color);
+}
+
+.appointment .php-email-form input::placeholder,
+.appointment .php-email-form textarea::placeholder,
+.appointment .php-email-form select::placeholder {
+  color: color-mix(in srgb, var(--default-color), transparent 70%);
+}
+
+.appointment .php-email-form input,
+.appointment .php-email-form select {
+  height: 44px;
+}
+
+.appointment .php-email-form textarea {
+  padding: 10px 12px;
+}
+
+.appointment .php-email-form button[type=submit] {
+  background: var(--accent-color);
+  border: 0;
+  padding: 10px 35px;
+  color: #fff;
+  transition: 0.4s;
+  border-radius: 50px;
+}
+
+.appointment .php-email-form button[type=submit]:hover {
+  background: color-mix(in srgb, var(--accent-color) 90%, white 15%);
+}
+
+/*--------------------------------------------------------------
+# Departments Section
+--------------------------------------------------------------*/
+.departments {
+  overflow: hidden;
+}
+
+.departments .nav-tabs {
+  border: 0;
+}
+
+.departments .nav-link {
+  border: 0;
+  padding: 12px 15px 12px 0;
+  transition: 0.3s;
+  color: var(--default-color);
+  border-radius: 0;
+  border-right: 2px solid color-mix(in srgb, var(--default-color), transparent 90%);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.departments .nav-link:hover {
+  color: var(--accent-color);
+}
+
+.departments .nav-link.active {
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+  background-color: var(--background-color);
+}
+
+.departments .tab-pane.active {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.departments .details h3 {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.departments .details p {
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+}
+
+.departments .details p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 992px) {
+  .departments .nav-link {
+    border: 0;
+    padding: 15px;
+  }
+
+  .departments .nav-link.active {
+    color: var(--accent-color);
+    background: var(--accent-color);
+  }
+}
+
+/*--------------------------------------------------------------
+# Common Button Styles
+--------------------------------------------------------------*/
+.btn-view-more {
+  display: inline-block;
+  padding: 12px 40px;
+  background: transparent;
+  color: #f58220;
+  border: 1px solid #f58220;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-view-more:hover {
+  background: #f58220;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(245, 130, 32, 0.3);
+}
+
+/*--------------------------------------------------------------
+# Doctors Section
+--------------------------------------------------------------*/
+.doctors {
+  background: #ffffff;
+}
+
+.doctors .section-title h2 {
+  text-align: left;
+  font-size: 36px;
+  font-weight: 700;
+  color: #2c3e50;
+  position: relative;
+  padding-bottom: 15px;
+  letter-spacing: -0.5px;
+  text-transform: capitalize;
+}
+
+.doctors .section-title h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, #f58220 0%, #00a651 100%);
+  border-radius: 2px;
+}
+
+/* Các khung trang chủ có nền ảnh thật phủ lớp xanh lá (cùng kiểu với Đội ngũ bác sĩ): Dịch vụ y tế, Tin tức y khoa.
+   Nguồn ảnh và giấy phép: src/assets/images/CREDITS-backgrounds.txt. Chỉ đổi nền; tiêu đề và nút "Xem thêm" đổi sang trắng để đọc được trên nền xanh. */
+.services.services-home {
+  background-color: #0e8096;
+  background-image: linear-gradient(rgba(14, 128, 150, 0.42), rgba(10, 104, 126, 0.5)), url('../images/services-section-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Tin tức y khoa: ảnh nền sáng (cửa sổ đầy nắng) nên lớp phủ cam nhạt làm vùng sáng bị cháy và quá chói so với hai khung kia.
+   Dùng lớp phủ cam nâu đậm hơn, ít bão hòa hơn để nền dịu, hài hòa với khung xanh lá/xanh ngọc bên cạnh mà chữ trắng vẫn đọc rõ. */
+.news.news-home {
+  background-color: #8a4a12;
+  background-image: linear-gradient(rgba(140, 74, 18, 0.66), rgba(104, 54, 12, 0.76)), url('../images/news-section-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.services.services-home .section-header h2,
+.news.news-home .section-header h2 {
+  color: #ffffff;
+}
+
+.services.services-home .section-header h2::after,
+.news.news-home .section-header h2::after {
+  background: #ffffff;
+}
+
+.doctors.doctors-home .btn-view-more,
+.news.news-home .btn-view-more {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.doctors.doctors-home .btn-view-more:hover,
+.news.news-home .btn-view-more:hover {
+  background: #ffffff;
+  color: #00a651;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Trang đầy đủ (mở từ menu header): Dịch vụ y tế (/services) và Đội ngũ bác sĩ (/doctors) dùng cùng nền ảnh + lớp xanh lá như trang chủ.
+   Phần PageBanner, bộ lọc và phân trang giữ nguyên; chỉ nhãn bộ lọc và chữ phụ đổi sang trắng để đọc được trên nền xanh. */
+.services.has-page-banner {
+  background-color: #0e8096;
+  background-image: linear-gradient(rgba(14, 128, 150, 0.42), rgba(10, 104, 126, 0.5)), url('../images/services-section-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+.doctors.has-page-banner {
+  background-color: #00a651;
+  background-image: linear-gradient(rgba(0, 166, 81, 0.42), rgba(0, 143, 69, 0.5)), url('../images/doctors-section-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+.services.has-page-banner .form-label,
+.doctors.has-page-banner .form-label,
+.services.has-page-banner .text-muted,
+.doctors.has-page-banner .text-muted {
+  color: #ffffff !important;
+}
+
+/* Nút "Đặt lại" trong bộ lọc: btn-outline-secondary mặc định màu xám đậm nên chìm trên nền xanh. Đổi thành nút trắng viền trắng,
+   rê chuột/bấm phím thì nền trắng chữ xanh để luôn đọc được. */
+.services.has-page-banner .btn-outline-secondary,
+.doctors.has-page-banner .btn-outline-secondary {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.16);
+  border: 2px solid #ffffff;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.services.has-page-banner .btn-outline-secondary:hover,
+.services.has-page-banner .btn-outline-secondary:focus-visible,
+.services.has-page-banner .btn-outline-secondary:active {
+  color: #0e8096;
+  background-color: #ffffff;
+  border-color: #ffffff;
+  text-shadow: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.doctors.has-page-banner .btn-outline-secondary:hover,
+.doctors.has-page-banner .btn-outline-secondary:focus-visible,
+.doctors.has-page-banner .btn-outline-secondary:active {
+  color: #00803f;
+  background-color: #ffffff;
+  border-color: #ffffff;
+  text-shadow: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+/* Đội ngũ bác sĩ (trang chủ): nền ảnh thật sảnh bệnh viện phủ lớp xanh lá. Ảnh: Mr. Satterly, "Campbell County Memorial Hospital lobby in Gillette, Wyoming" (Wikimedia Commons, CC0). Chỉ đổi nền; tiêu đề đổi sang trắng để đọc được trên nền xanh. */
+.doctors.doctors-home {
+  background-color: #00a651;
+  background-image: linear-gradient(rgba(0, 166, 81, 0.42), rgba(0, 143, 69, 0.5)), url('../images/doctors-section-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.doctors.doctors-home .section-title h2 {
+  color: #ffffff;
+}
+
+.doctors.doctors-home .section-title h2::after {
+  background: #ffffff;
+}
+
+.doctors .team-member {
+  background-color: #ffffff;
+  box-shadow: 0px 2px 15px rgba(0, 0, 0, 0.1);
+  position: relative;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+@media (max-width: 468px) {
+  .doctors .team-member {
+    flex-direction: column;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+}
+
+.doctors .team-member .pic {
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: relative;
+  background: linear-gradient(135deg, #fff1e0 0%, #ffd9b3 100%);
+  padding: 20px;
+  margin: 30px 30px 20px 30px;
+  max-width: 280px;
+}
+
+.doctors .team-member .pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+/* Doctor card overlay effect - DISABLED per user request */
+.doctor-card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: transparent;
+  display: none;
+  /* Disabled hover overlay */
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 10;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+/* DISABLED: No overlay on hover */
+/* .doctors .team-member:hover .doctor-card-overlay {
+  opacity: 1;
+} */
+
+/* DISABLED: No image scale on hover */
+/* .doctors .team-member:hover .pic img {
+  transform: scale(1.05);
+} */
+
+/* DISABLED: No detail button */
+/* .btn-doctor-detail {
+  background: white;
+  color: #f58220;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+} */
+
+/* .doctor-card-overlay:hover .btn-doctor-detail {
+  background: white;
+  color: #f58220;
+  transform: scale(1.1);
+} */
+
+/* .btn-doctor-detail i {
+  transition: transform 0.3s ease;
+  font-size: 18px;
+} */
+
+/* .doctor-card-overlay:hover .btn-doctor-detail i {
+  transform: translateX(5px);
+} */
+
+.doctors .team-member:hover {
+  transform: translateY(-10px);
+  box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.doctors .team-member .member-info {
+  padding: 0 30px 30px 30px;
+  width: 100%;
+}
+
+@media (max-width: 468px) {
+  .doctors .team-member .member-info {
+    padding: 0 20px 20px 20px;
+    text-align: center;
+  }
+}
+
+.doctors .team-member h4 {
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-size: 20px;
+  color: #2c3e50;
+}
+
+.doctors .team-member span {
+  display: block;
+  font-size: 15px;
+  padding-bottom: 10px;
+  position: relative;
+  font-weight: 500;
+  color: #f58220;
+}
+
+.doctors .team-member span::after {
+  display: none;
+}
+
+/* Button đặt lịch ngay trong card */
+.btn-appointment-now {
+  margin-top: 15px;
+  padding: 10px 30px;
+  background: transparent;
+  color: #f58220;
+  border: 1px solid #f58220;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: auto;
+  display: inline-block;
+}
+
+.btn-appointment-now:hover {
+  background: #f58220;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(245, 130, 32, 0.3);
+}
+
+.doctors .team-member p {
+  margin: 10px 0 0 0;
+  font-size: 14px;
+}
+
+.doctors .team-member .examination-fee {
+  color: var(--accent-color);
+  font-size: 15px;
+  margin: 12px 0 0 0;
+}
+
+.doctors .team-member .examination-fee strong {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.doctors .team-member .examination-fee i {
+  color: var(--accent-color);
+}
+
+.doctors .team-member .social {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  width: 100%;
+}
+
+@media (max-width: 468px) {
+  .doctors .team-member .social {
+    justify-content: center;
+  }
+}
+
+.doctors .team-member .social a {
+  background: color-mix(in srgb, var(--default-color), transparent 94%);
+  transition: ease-in-out 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px;
+  width: 36px;
+  height: 36px;
+}
+
+.doctors .team-member .social a i {
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+  font-size: 16px;
+  margin: 0 2px;
+}
+
+.doctors .team-member .social a:hover {
+  background: var(--accent-color);
+}
+
+.doctors .team-member .social a:hover i {
+  color: var(--contrast-color);
+}
+
+.doctors .team-member .social a+a {
+  margin-left: 8px;
+}
+
+/*--------------------------------------------------------------
+# Faq Section
+--------------------------------------------------------------*/
+.faq .faq-container .faq-item {
+  background-color: var(--surface-color);
+  position: relative;
+  padding: 20px;
+  margin-bottom: 15px;
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 75%);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.faq .faq-container .faq-item:last-child {
+  margin-bottom: 0;
+}
+
+.faq .faq-container .faq-item h3 {
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 24px;
+  margin: 0 30px 0 0;
+  transition: 0.3s;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.faq .faq-container .faq-item h3 .num {
+  color: var(--accent-color);
+  padding-right: 5px;
+}
+
+.faq .faq-container .faq-item h3:hover {
+  color: var(--accent-color);
+}
+
+.faq .faq-container .faq-item .faq-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: 0.3s ease-in-out;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.faq .faq-container .faq-item .faq-content p {
+  margin-bottom: 0;
+  overflow: hidden;
+}
+
+.faq .faq-container .faq-item .faq-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 16px;
+  line-height: 0;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.faq .faq-container .faq-item .faq-toggle:hover {
+  color: var(--accent-color);
+}
+
+.faq .faq-container .faq-active {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+  color: var(--contrast-color);
+}
+
+.faq .faq-container .faq-active h3,
+.faq .faq-container .faq-active h3:hover {
+  color: var(--contrast-color);
+}
+
+.faq .faq-container .faq-active .faq-content {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+  padding-top: 10px;
+}
+
+.faq .faq-container .faq-active .faq-toggle {
+  transform: rotate(90deg);
+  color: var(--accent-color);
+}
+
+/*--------------------------------------------------------------
+# Testimonials Section
+--------------------------------------------------------------*/
+.testimonials {
+  padding: 80px 0;
+  background: url('/testimonials.png') center center no-repeat;
+  background-size: cover;
+  position: relative;
+}
+
+.testimonials::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(52, 73, 94, 0.85);
+  z-index: 0;
+}
+
+.testimonials .container {
+  position: relative;
+  z-index: 1;
+}
+
+.testimonials .section-header {
+  text-align: left;
+  margin-bottom: 50px;
+}
+
+.testimonials .section-header h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: white;
+  position: relative;
+  padding-bottom: 15px;
+  letter-spacing: -0.5px;
+  text-transform: capitalize;
+}
+
+.testimonials .section-header h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, #f58220 0%, #00a651 100%);
+  border-radius: 2px;
+}
+
+.testimonials .info h3 {
+  font-weight: 700;
+  font-size: 32px;
+  color: white;
+}
+
+.testimonials .swiper {
+  box-shadow: 0 15px 30px 0 rgba(0, 0, 0, 0.3);
+  background-color: white;
+  border-radius: 12px;
+}
+
+.testimonials .testimonials-carousel,
+.testimonials .testimonials-slider {
+  overflow: hidden;
+}
+
+.testimonials .testimonial-item {
+  box-sizing: content-box;
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  position: relative;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+.testimonial-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.logo-badge {
+  font-weight: 700;
+  color: #f58220;
+  font-size: 14px;
+  text-transform: capitalize;
+  letter-spacing: 1px;
+}
+
+.pause-icon {
+  width: 40px;
+  height: 40px;
+  background: #f58220;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 14px;
+}
+
+.testimonial-divider {
+  height: 3px;
+  background: #f58220;
+  margin-bottom: 20px;
+}
+
+.testimonial-profile {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.testimonials .testimonial-item .testimonial-img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.testimonial-info {
+  flex: 1;
+}
+
+.testimonials .testimonial-item h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 5px 0;
+  color: #2c3e50;
+}
+
+.testimonials .testimonial-item h4 {
+  color: #f58220;
+  font-size: 14px;
+  margin: 0;
+  font-weight: 500;
+}
+
+.quote-badge {
+  background: #fff8f0;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #2c3e50;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.testimonials .testimonial-item .stars {
+  margin: 15px 0;
+}
+
+.testimonials .testimonial-item .stars i {
+  color: #ffc107;
+  margin: 0 2px;
+  font-size: 16px;
+}
+
+.testimonials .testimonial-item p {
+  font-style: normal;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #666;
+  flex: 1;
+}
+
+.testimonials .swiper-wrapper {
+  height: auto;
+}
+
+.testimonials .swiper-pagination {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.testimonials .swiper-pagination .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  background-color: color-mix(in srgb, var(--default-color), transparent 85%);
+  opacity: 1;
+  border: none;
+}
+
+.testimonials .swiper-pagination .swiper-pagination-bullet-active {
+  background-color: var(--accent-color);
+}
+
+@media (max-width: 767px) {
+
+  .testimonials .testimonials-carousel,
+  .testimonials .testimonials-slider {
+    overflow: hidden;
+  }
+
+  .testimonials .testimonial-item {
+    margin: 15px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Gallery Section
+--------------------------------------------------------------*/
+.gallery .gallery-item {
+  overflow: hidden;
+  border-right: 3px solid var(--background-color);
+  border-bottom: 3px solid var(--background-color);
+}
+
+.gallery .gallery-item img {
+  transition: all ease-in-out 0.4s;
+}
+
+.gallery .gallery-item:hover img {
+  transform: scale(1.1);
+}
+
+/*--------------------------------------------------------------
+# Contact Section
+--------------------------------------------------------------*/
+.contact {
+  /* padding: 80px; */
+  margin: 0;
+  overflow: hidden;
+}
+
+.contact-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 700px;
+  width: 100%;
+}
+
+/* Left side - Form with background image */
+.contact-form-section {
+  position: relative;
+  background-image: url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1200&h=800&fit=crop');
+  background-size: cover;
+  background-position: center;
+}
+
+.contact-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+}
+
+.contact-form-container {
+  max-width: 550px;
+  width: 100%;
+}
+
+.contact-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 30px;
+  text-align: left;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  font-size: 15px;
+  color: #2c3e50;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: #f58220;
+  box-shadow: 0 0 0 3px rgba(245, 130, 32, 0.1);
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #999;
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.btn-submit-contact {
+  background: #f58220;
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.btn-submit-contact:hover:not(:disabled) {
+  background: #f58220;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(245, 130, 32, 0.3);
+}
+
+.btn-submit-contact:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.contact-footer-text {
+  color: white;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.contact-link {
+  color: #f58220;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.contact-link:hover {
+  color: #00a651;
+  text-decoration: underline;
+}
+
+/* Right side - Google Maps */
+.contact-map-section {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.contact-map-section iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .contact-wrapper {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .contact-form-section {
+    min-height: 600px;
+  }
+
+  .contact-map-section {
+    height: 500px;
+  }
+
+  .contact-overlay {
+    padding: 40px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-title {
+    font-size: 28px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form-section {
+    min-height: 500px;
+  }
+
+  .contact-map-section {
+    height: 400px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Services Pagination
+--------------------------------------------------------------*/
+.services .pagination {
+  margin: 0;
+  padding: 0;
+}
+
+.services .pagination .page-item {
+  margin: 0 4px;
+}
+
+.services .pagination .page-link {
+  color: var(--accent-color);
+  background-color: #fff;
+  border: 1px solid #ddd;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.services .pagination .page-link:hover {
+  background-color: var(--accent-color);
+  color: #fff;
+  border-color: var(--accent-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(245, 130, 32, 0.2);
+}
+
+.services .pagination .page-item.active .page-link {
+  background-color: var(--accent-color);
+  color: #fff;
+  border-color: var(--accent-color);
+  box-shadow: 0 4px 8px rgba(245, 130, 32, 0.3);
+}
+
+.services .pagination .page-item.disabled .page-link {
+  color: #ccc;
+  background-color: #f8f9fa;
+  border-color: #ddd;
+  cursor: not-allowed;
+}
+
+.services .pagination .page-link i {
+  font-size: 12px;
+}
+
+@media (max-width: 576px) {
+  .services .pagination .page-link {
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+
+  .services .pagination .page-item {
+    margin: 0 2px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Doctors Pagination
+--------------------------------------------------------------*/
+.doctors .pagination {
+  margin: 0;
+  padding: 0;
+}
+
+.doctors .pagination .page-item {
+  margin: 0 4px;
+}
+
+.doctors .pagination .page-link {
+  color: var(--accent-color);
+  background-color: #fff;
+  border: 1px solid #ddd;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.doctors .pagination .page-link:hover {
+  background-color: var(--accent-color);
+  color: #fff;
+  border-color: var(--accent-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(245, 130, 32, 0.2);
+}
+
+.doctors .pagination .page-item.active .page-link {
+  background-color: var(--accent-color);
+  color: #fff;
+  border-color: var(--accent-color);
+  box-shadow: 0 4px 8px rgba(245, 130, 32, 0.3);
+}
+
+.doctors .pagination .page-item.disabled .page-link {
+  color: #ccc;
+  background-color: #f8f9fa;
+  border-color: #ddd;
+  cursor: not-allowed;
+}
+
+.doctors .pagination .page-link i {
+  font-size: 12px;
+}
+
+@media (max-width: 576px) {
+  .doctors .pagination .page-link {
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+
+  .doctors .pagination .page-item {
+    margin: 0 2px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Starter Section Section
+--------------------------------------------------------------*/
+
+/* BRAND-CONTACT: trang Liên hệ — thanh tiêu đề/thông tin phía trên bản đồ; iframe chiếm phần còn lại, vẫn responsive */
+.contact-map-section--captioned {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-map-section--captioned iframe {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+}
+
+.contact-map-caption {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.contact-map-caption strong {
+  color: #f58220;
+  font-size: 15px;
+}
+
+.contact-map-caption a {
+  color: #f58220;
+  text-decoration: none;
+}
+
+.contact-map-caption a:hover {
+  text-decoration: underline;
+}
+
+/*--------------------------------------------------------------
+# Viết hoa chữ cái đầu mỗi từ (chỉ đổi hiển thị, không đổi dữ liệu)
+# Nút, ô chọn và placeholder có text-transform riêng của trình duyệt/Bootstrap nên khai báo lại.
+# Ô nhập liệu giữ nguyên chữ người dùng gõ; email, số điện thoại, mã giữ nguyên dạng.
+--------------------------------------------------------------*/
+body {
+  text-transform: capitalize;
+}
+
+html button,
+html .btn,
+html select,
+html option,
+html input[type="button"],
+html input[type="submit"],
+html input[type="reset"],
+html ::placeholder {
+  text-transform: capitalize;
+}
+
+html input:not([type="button"]):not([type="submit"]):not([type="reset"]),
+html textarea {
+  text-transform: none;
+}
+
+html a[href^="mailto:"],
+html a[href^="tel:"],
+html code,
+html pre,
+html kbd {
+  text-transform: none;
+}
+
+/* Nền ảnh rõ hơn (lớp xanh ~62-70%): bóng nhẹ cho tiêu đề trắng để vẫn đọc được trên vùng ảnh sáng. */
+.services.services-home .section-header h2,
+.news.news-home .section-header h2,
+.doctors.doctors-home .section-title h2 {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* Hiệu ứng thẻ dịch vụ: khi rê chuột hoặc focus, màu xanh lá chạy từ mép TRÊN và mép DƯỚI vào chính giữa rồi hòa làm một.
+   Dùng hai lớp giả (::before phủ nửa trên, ::after phủ nửa dưới) cùng tăng chiều cao từ 0 lên 50%; nội dung nằm trên lớp màu. */
+.service-card-modern,
+.service-card-modern:hover,
+.service-card-modern:focus-visible {
+  background: #ffffff;
+}
+
+.service-card-modern::before,
+.service-card-modern::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  background: #00a651;
+  transition: height 0.45s ease;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.service-card-modern::before {
+  top: 0;
+}
+
+.service-card-modern::after {
+  bottom: 0;
+}
+
+.service-card-modern:hover::before,
+.service-card-modern:hover::after,
+.service-card-modern:focus-visible::before,
+.service-card-modern:focus-visible::after {
+  height: calc(50% + 0.5px);
+}
+
+.service-card-modern .service-card-image,
+.service-card-modern .service-card-body {
+  position: relative;
+  z-index: 1;
+}
+
+.service-card-title {
+  transition: color 0.3s ease 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card-modern::before,
+  .service-card-modern::after,
+  .service-card-title {
+    transition: none;
+  }
+}
+
+/* Ba khung ảnh nền có ba tông màu riêng (bác sĩ: xanh lá, dịch vụ: xanh ngọc, tin tức: xanh dương), lớp phủ nhạt để thấy rõ ảnh.
+   Nút "Xem thêm" của tin tức: hover chữ cùng tông xanh dương. */
+.news.news-home .btn-view-more:hover {
+  color: #f58220;
+}
+
+/*--------------------------------------------------------------
+# Khách hàng nói gì: nền sáng, tiêu đề căn giữa phía trên; các đánh giá chạy tự động từ trái sang phải, lặp vô tận.
+# Dải gồm hai bản sao danh sách; dịch 50% (từ -50% về 0) nên điểm nối liền mạch. Rê chuột để tạm dừng.
+--------------------------------------------------------------*/
+.testimonials {
+  padding: 70px 0 80px;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f7fa 100%);
+}
+
+.testimonials::before {
+  display: none;
+}
+
+.testimonials .section-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.testimonials .section-header h2 {
+  color: #1a2b49;
+  font-size: 30px;
+}
+
+.testimonials .section-header h2::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.reviews-marquee {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: 20px 0 10px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+
+.reviews-track {
+  display: flex;
+  align-items: flex-start;
+  width: max-content;
+  animation: reviews-ltr 70s linear infinite;
+}
+
+/* Chạy từ phải sang trái; chỉ dừng khi nhấp chuột vào dải (lớp .is-paused do Testimonials.jsx đặt), rời chuột thì chạy tiếp */
+.reviews-marquee.is-paused .reviews-track {
+  animation-play-state: paused;
+}
+
+@keyframes reviews-ltr {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.review-card {
+  flex: 0 0 auto;
+  width: 340px;
+  margin-right: 24px;
+}
+
+.review-bubble {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 22px 24px;
+  box-shadow: 0 6px 22px rgba(26, 43, 73, 0.08);
+  min-height: 190px;
+}
+
+.review-stars {
+  color: #f5a623;
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.review-bubble p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #3b4a63;
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 6px 0;
+}
+
+.review-avatar {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(26, 43, 73, 0.18);
+}
+
+.review-author-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.review-author-info strong {
+  color: #1a2b49;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.review-author-info span {
+  color: #6b7a99;
+  font-size: 13px;
+}
+
+@media (max-width: 575px) {
+  .review-card {
+    width: 290px;
+  }
+
+  .testimonials .section-header h2 {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews-track {
+    animation: none;
+  }
+
+  .reviews-marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/*--------------------------------------------------------------
+# Header: dải trên (logo, tìm kiếm, hotline, tài khoản) dùng dải màu cam → xanh lá theo ảnh mẫu.
+# Logo đặt trên nền trắng bo tròn để vẫn đọc được; chữ phụ và liên kết đổi sang trắng. Thanh menu bên dưới giữ nguyên.
+--------------------------------------------------------------*/
+.header-top-wrapper {
+  background: linear-gradient(90deg, #f58220 0%, #f58220 18%, #00a651 85%, #00a651 100%);
+}
+
+.header-top-wrapper .header-top-inner {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.header-top-wrapper .header-logo {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 4px 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.header-top-wrapper .header-search button {
+  background: #008f45;
+}
+
+.header-top-wrapper .header-search button:hover {
+  background: #007a3b;
+}
+
+.header-top-wrapper .header-info-item .info-icon {
+  background: #ffffff;
+  color: #00a651;
+}
+
+.header-top-wrapper .header-info-item .info-label {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.header-top-wrapper .header-info-item .info-value {
+  color: #ffffff;
+}
+
+.header-top-wrapper .header-info-item .info-value:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.header-top-wrapper .auth-links {
+  color: #ffffff;
+}
+
+.header-top-wrapper .auth-links a {
+  color: #ffffff;
+}
+
+.header-top-wrapper .auth-links a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.header-top-wrapper .auth-links .divider {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.header-top-wrapper .user-info-btn {
+  color: #ffffff;
+}
+
+.header-top-wrapper .user-info-btn.hovered,
+.header-top-wrapper .user-info-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.header-top-wrapper .notification-bell-btn {
+  color: #ffffff;
+}
+
+/*--------------------------------------------------------------
+# Header: logo một hàng (biểu tượng + tên viết bằng chữ, không xuống dòng) và ô tìm kiếm bo tròn.
+--------------------------------------------------------------*/
+.header-top-wrapper .header-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 18px 5px 8px;
+  border-radius: 999px;
+  flex: 0 0 auto;
+}
+
+.header-top-wrapper .header-logo img {
+  height: 44px;
+  width: 44px;
+  object-fit: contain;
+}
+
+.header-logo-text {
+  font-family: var(--default-font);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  color: #1a2b49;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+
+.header-logo-text em {
+  font-style: normal;
+  color: #f58220;
+}
+
+.header-search {
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.header-search button {
+  border-radius: 999px;
+}
+
+@media (max-width: 1400px) {
+  .header-top-wrapper .header-search {
+    min-width: 280px;
+  }
+}
+
+@media (max-width: 575px) {
+  .header-logo-text {
+    font-size: 15px;
+  }
+
+  .header-top-wrapper .header-logo img {
+    height: 36px;
+    width: 36px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Thu phóng giao diện: ở mức trình duyệt 100% hiển thị như trước đây ở 80%.
+# --page-zoom: hệ số thu nhỏ toàn trang. --vh-fix = 1 / --page-zoom: bù đơn vị vh/svh/dvh vì zoom cũng thu nhỏ chúng
+#   (nếu thấy các khối cao tới màn hình bị thừa/thiếu chiều cao, chỉnh --vh-fix về 1 hoặc 1.25).
+# font-size gốc 110%: chữ tính theo rem (Bootstrap, thân trang) lớn hơn một chút so với mức 80% cũ; chữ khai báo px giữ đúng tỉ lệ 80%.
+--------------------------------------------------------------*/
+:root {
+  --page-zoom: 0.8;
+  --vh-fix: 1.25;
+}
+
+html {
+  zoom: var(--page-zoom);
+  font-size: 110%;
+}
+
+/*--------------------------------------------------------------
+# Header: dải trên (logo, tìm kiếm, hotline, tài khoản) theo phong cách phòng khám hiện đại: nền trắng pha xanh bạc hà rất nhạt,
+# chữ xanh navy, điểm nhấn xanh lá cùng tông với thanh menu bên dưới. Ghi đè khối gradient cam - xanh trước đó.
+--------------------------------------------------------------*/
+.header-top-wrapper {
+  background: linear-gradient(90deg, #ffffff 0%, #f3faf6 55%, #e6f4ec 100%);
+}
+
+.header-top-wrapper .header-top-inner {
+  border-bottom: 1px solid rgba(0, 166, 81, 0.22);
+}
+
+.header-top-wrapper .header-logo {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+.header-top-wrapper .header-search {
+  background: #ffffff;
+  border: 1px solid #d3e5da;
+}
+
+.header-top-wrapper .header-search:focus-within {
+  border-color: #00a651;
+  box-shadow: 0 0 0 3px rgba(0, 166, 81, 0.15);
+}
+
+.header-top-wrapper .header-search button {
+  background: #00a651;
+}
+
+.header-top-wrapper .header-search button:hover {
+  background: #008f45;
+}
+
+.header-top-wrapper .header-info-item .info-icon {
+  background: #e1f3e8;
+  color: #00a651;
+}
+
+.header-top-wrapper .header-info-item .info-label {
+  color: #6b7a99;
+}
+
+.header-top-wrapper .header-info-item .info-value {
+  color: #1a2b49;
+}
+
+.header-top-wrapper .header-info-item .info-value:hover {
+  color: #00a651;
+  text-decoration: none;
+}
+
+.header-top-wrapper .auth-links {
+  color: #1a2b49;
+}
+
+.header-top-wrapper .auth-links a {
+  color: #008f45;
+}
+
+.header-top-wrapper .auth-links a:hover {
+  color: #007a3b;
+  text-decoration: underline;
+}
+
+.header-top-wrapper .auth-links .divider {
+  color: #b9cbc0;
+}
+
+.header-top-wrapper .user-info-btn {
+  color: #1a2b49;
+}
+
+.header-top-wrapper .user-info-btn.hovered,
+.header-top-wrapper .user-info-btn:hover {
+  background: #e1f3e8;
+}
+
+.header-top-wrapper .notification-bell-btn {
+  color: #1a2b49;
+}
+
+/*--------------------------------------------------------------
+# Header: nút Trợ lý AI nằm cùng nhóm với đường dây nóng / liên hệ (thay cho nút AI nổi cũ).
+--------------------------------------------------------------*/
+.header-top-wrapper .header-ai-item {
+  text-decoration: none;
+  color: inherit;
+}
+
+.header-top-wrapper .header-info-item .info-icon.info-icon-ai {
+  background: linear-gradient(135deg, #7c4dff 0%, #2f8cff 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(124, 77, 255, 0.35);
+}
+
+.header-top-wrapper .header-ai-item:hover .info-value {
+  color: #6a3fe6;
+}
+
+.header-top-wrapper .header-ai-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #7c4dff 0%, #2f8cff 100%);
+  color: #ffffff;
+  font-size: 18px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(124, 77, 255, 0.35);
+}
+
+/*--------------------------------------------------------------
+# Header: chống xuống dòng sau khi thêm mục Trợ lý AI. Chữ trong từng mục luôn một hàng, khoảng cách gọn lại,
+# khung dải trên rộng hơn (như các trang dùng khung 1500px); màn hình hẹp thì bỏ nhãn nhỏ, giữ giá trị.
+--------------------------------------------------------------*/
+.header-top-wrapper .header-top-inner.container {
+  max-width: 1480px;
+  flex-wrap: nowrap;
+  gap: 16px;
+}
+
+.header-top-wrapper .header-top-left {
+  flex: 0 1 auto;
+  gap: 18px;
+  min-width: 0;
+}
+
+.header-top-wrapper .header-top-right {
+  flex: 0 0 auto;
+  gap: 20px;
+}
+
+.header-top-wrapper .header-search {
+  min-width: 260px;
+}
+
+.header-top-wrapper .header-info-group {
+  gap: 26px;
+}
+
+.header-top-wrapper .header-info-item {
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.header-top-wrapper .header-info-item .info-icon {
+  width: 44px;
+  height: 44px;
+  font-size: 17px;
+}
+
+.header-top-wrapper .header-info-item .info-label {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.header-top-wrapper .header-info-item .info-value {
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.header-top-wrapper .header-action-group,
+.header-top-wrapper .auth-actions,
+.header-top-wrapper .auth-links {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.header-top-wrapper .user-info-btn span {
+  white-space: nowrap;
+}
+
+@media (max-width: 1499px) {
+  .header-top-wrapper .header-info-group {
+    gap: 18px;
+  }
+
+  .header-top-wrapper .header-search {
+    min-width: 220px;
+  }
+}
+
+@media (max-width: 1299px) {
+  .header-top-wrapper .header-info-item .info-label {
+    display: none;
+  }
+
+  .header-top-wrapper .header-info-group {
+    gap: 14px;
+  }
+
+  .header-top-wrapper .header-search {
+    min-width: 180px;
+  }
+
+  .header-logo-text {
+    font-size: 16px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Header dải trên: chiều cao cố định như bản gốc (18px + 60px logo + 18px + 1px viền = 97px) và các mục căn giữa theo chiều dọc,
+# cách đều nhau theo chiều ngang. Từ 992px trở lên các nhóm con được "mở phẳng" (display: contents) để logo, ô tìm kiếm,
+# hotline, liên hệ, trợ lý AI và tài khoản cùng là phần tử của một hàng flex space-between => khoảng cách giữa các mục bằng nhau.
+--------------------------------------------------------------*/
+@media (min-width: 992px) {
+  .header-top-wrapper .header-top-inner.container {
+    box-sizing: border-box;
+    height: 97px;
+    padding-top: 0;
+    padding-bottom: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .header-top-wrapper .header-top-left,
+  .header-top-wrapper .header-top-right,
+  .header-top-wrapper .header-info-group,
+  .header-top-wrapper .header-action-group {
+    display: contents !important;
+  }
+
+  .header-top-wrapper .header-top-inner > .header-top-left > *,
+  .header-top-wrapper .header-top-inner .header-info-group > *,
+  .header-top-wrapper .header-top-inner .header-action-group > * {
+    align-self: center;
+  }
+
+  .header-top-wrapper .header-search {
+    flex: 0 1 300px;
+    min-width: 200px;
+  }
+}
+
+/* Công tắc Sáng / Tối trong nhóm thông tin ở đầu trang (cùng hàng với hotline, liên hệ, trợ lý AI) */
+.header-top-wrapper .header-theme-item {
+  flex: 0 0 auto;
+}
+
+/*--------------------------------------------------------------
+# Header dải trên: khoảng cách giữa các mục rộng hơn. Khung rộng 1680px, khoảng cách tối thiểu 28px giữa hai mục liền kề,
+# ô tìm kiếm gọn lại một chút để nhường chỗ. Dưới 1700px thì ẩn chữ bên cạnh công tắc Sáng / Tối (còn công tắc, có chú thích khi rê chuột).
+--------------------------------------------------------------*/
+@media (min-width: 992px) {
+  .header-top-wrapper .header-top-inner.container {
+    max-width: 1680px;
+    gap: 28px;
+  }
+
+  .header-top-wrapper .header-search {
+    flex: 0 1 260px;
+    min-width: 180px;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1699px) {
+  .header-top-wrapper .header-theme-item .info-content {
+    display: none;
+  }
+}
+
+/*--------------------------------------------------------------
+# Nút "Xem thêm" trên các khung nền ảnh ở trang chủ (Dịch vụ y tế, Đội ngũ bác sĩ, Tin tức): cùng một kiểu để dễ nhìn trên nền màu.
+# Nền trắng mờ + chữ và viền trắng; rê chuột thì đặc trắng, chữ theo tông của khung.
+--------------------------------------------------------------*/
+.services.services-home .btn-view-more,
+.doctors.doctors-home .btn-view-more,
+.news.news-home .btn-view-more {
+  padding: 12px 44px;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(2px);
+}
+
+.services.services-home .btn-view-more:hover,
+.doctors.doctors-home .btn-view-more:hover,
+.news.news-home .btn-view-more:hover {
+  background: #ffffff;
+  text-shadow: none;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+.services.services-home .btn-view-more:hover {
+  color: #0e8096;
+}
+
+.doctors.doctors-home .btn-view-more:hover {
+  color: #008f45;
+}
+
+.news.news-home .btn-view-more:hover {
+  color: #f58220;
+}
+
+/*--------------------------------------------------------------
+# Thẻ bác sĩ: hiệu ứng rê chuột giống thẻ dịch vụ nhưng màu cam. Màu cam chạy từ mép TRÊN và mép DƯỚI vào chính giữa rồi hòa làm một.
+# Hai lớp giả (::before nửa trên, ::after nửa dưới) cùng tăng chiều cao từ 0 lên 50%; ảnh và chữ nằm trên lớp màu và đổi sang trắng.
+--------------------------------------------------------------*/
+.doctors .team-member::before,
+.doctors .team-member::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  background: linear-gradient(135deg, #ff9d3d 0%, #f58220 100%);
+  transition: height 0.45s ease;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.doctors .team-member::before {
+  top: 0;
+}
+
+.doctors .team-member::after {
+  bottom: 0;
+}
+
+.doctors .team-member:hover::before,
+.doctors .team-member:hover::after,
+.doctors .team-member:focus-within::before,
+.doctors .team-member:focus-within::after {
+  height: calc(50% + 0.5px);
+}
+
+.doctors .team-member .pic,
+.doctors .team-member .member-info {
+  position: relative;
+  z-index: 1;
+}
+
+.doctors .team-member:hover {
+  box-shadow: 0 12px 32px rgba(245, 130, 32, 0.4);
+}
+
+.doctors .team-member:hover .pic {
+  background: rgba(255, 255, 255, 0.92);
+  transition: background 0.3s ease 0.2s;
+}
+
+.doctors .team-member:hover h4,
+.doctors .team-member:hover span,
+.doctors .team-member:hover p,
+.doctors .team-member:hover .examination-fee,
+.doctors .team-member:hover .examination-fee strong,
+.doctors .team-member:hover .examination-fee i {
+  color: #ffffff;
+}
+
+.doctors .team-member h4,
+.doctors .team-member span,
+.doctors .team-member p {
+  transition: color 0.3s ease 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doctors .team-member::before,
+  .doctors .team-member::after,
+  .doctors .team-member h4,
+  .doctors .team-member span,
+  .doctors .team-member p,
+  .doctors .team-member .pic {
+    transition: none;
+  }
+}
+
+/* Nút "Đặt lịch ngay" trong thẻ bác sĩ: khi thẻ đổi sang nền cam thì nút chuyển sang viền và chữ trắng; rê vào nút thì đặc trắng, chữ cam */
+.doctors .team-member:hover .btn-appointment-now {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.doctors .team-member:hover .btn-appointment-now:hover {
+  background: #ffffff;
+  color: #f58220;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Thẻ dịch vụ y tế: mỗi ô là một thẻ VUÔNG, bo góc tròn, tách nhau bởi khoảng cách (thay lưới chữ nhật dính liền).
+   Lưới 3 cột (≥992px), 2 cột (≥576px), 1 cột (nhỏ hơn). Ảnh chiếm phần trên của thẻ, tên dịch vụ ở dưới (tối đa 2 dòng).
+   Hiệu ứng xanh lá chạy từ trên/dưới vào giữa giữ nguyên; overflow ẩn nên lớp màu bo theo góc thẻ. */
+.services .row.gy-4 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin: 0;
+  background: transparent;
+  border: 0;
+}
+
+@media (min-width: 576px) {
+  .services .row.gy-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  .services .row.gy-4 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.services .row.gy-4 > [class*="col-"] {
+  width: auto;
+  max-width: none;
+  flex: none;
+  display: flex;
+  padding: 0;
+}
+
+.service-card-modern {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border: 1px solid #e3e3e3;
+  border-radius: 24px;
+  padding: 14px 14px 0;
+  overflow: hidden;
+}
+
+.service-card-modern .service-card-image {
+  flex: 1 1 auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  height: auto;
+  border-radius: 16px;
+}
+
+.service-card-modern .service-card-body {
+  flex: 0 0 auto;
+  padding: 14px 8px 18px;
+}
+
+.service-card-modern .service-card-title {
+  font-size: 17px;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.6em;
+}
+
+html[data-theme="dark"] .service-card-modern {
+  border-color: #263a4a;
+}
+
+/*--------------------------------------------------------------
+# Bootstrap: bỏ xanh da trời mặc định (liên kết, nút primary, ô nhập khi focus, thông báo info, phân trang), dùng cam của các nút
+--------------------------------------------------------------*/
+html:root {
+  --bs-primary: #f58220;
+  --bs-primary-rgb: 245, 130, 32;
+  --bs-link-color: #d96d10;
+  --bs-link-color-rgb: 217, 109, 16;
+  --bs-link-hover-color: #b85a0a;
+  --bs-link-hover-color-rgb: 184, 90, 10;
+  --bs-info: #f58220;
+  --bs-info-rgb: 245, 130, 32;
+  --bs-info-bg-subtle: #fff4e8;
+  --bs-info-border-subtle: #ffd9b3;
+  --bs-info-text-emphasis: #8a4608;
+  --bs-primary-bg-subtle: #fff4e8;
+  --bs-primary-border-subtle: #ffd9b3;
+  --bs-primary-text-emphasis: #8a4608;
+}
+
+.btn.btn-primary {
+  --bs-btn-bg: #f58220;
+  --bs-btn-border-color: #f58220;
+  --bs-btn-hover-bg: #d96d10;
+  --bs-btn-hover-border-color: #d96d10;
+  --bs-btn-active-bg: #c25d0c;
+  --bs-btn-active-border-color: #c25d0c;
+  --bs-btn-disabled-bg: #f58220;
+  --bs-btn-disabled-border-color: #f58220;
+  --bs-btn-focus-shadow-rgb: 245, 130, 32;
+}
+
+.btn.btn-outline-primary {
+  --bs-btn-color: #f58220;
+  --bs-btn-border-color: #f58220;
+  --bs-btn-hover-bg: #f58220;
+  --bs-btn-hover-border-color: #f58220;
+  --bs-btn-active-bg: #f58220;
+  --bs-btn-active-border-color: #f58220;
+  --bs-btn-disabled-color: #f58220;
+  --bs-btn-disabled-border-color: #f58220;
+  --bs-btn-focus-shadow-rgb: 245, 130, 32;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #f9b16f;
+  box-shadow: 0 0 0 0.25rem rgba(245, 130, 32, 0.25);
+}
+
+.form-check-input:checked {
+  background-color: #f58220;
+  border-color: #f58220;
+}
+
+.page-link {
+  color: #d96d10;
+}
+
+.page-item.active .page-link {
+  background-color: #f58220;
+  border-color: #f58220;
+  color: #ffffff;
+}

@@ -1,0 +1,9 @@
+# PageIndex Requirements
+# Tương thích Python 3.11.9
+
+openai>=1.0.0,<2.0.0        # Bất kỳ version 1.x (hiện tại: 1.54.3)
+pymupdf>=1.23.0,<1.25.0     # Stable version 1.24.x
+PyPDF2==3.0.1               # Fallback PDF reader
+python-dotenv>=1.0.0        # .env support
+tiktoken>=0.7.0,<1.0.0      # Token counting (hiện tại: 0.8.0)
+pyyaml>=6.0.0               # YAML config

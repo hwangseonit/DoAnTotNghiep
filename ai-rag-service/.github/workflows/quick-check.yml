@@ -1,0 +1,65 @@
+name: Quick Check
+
+on:
+  push:
+    branches: [ '**' ]  # Chạy trên mọi branch
+  pull_request:
+    branches: [ '**' ]
+
+jobs:
+  quick-check:
+    runs-on: ubuntu-latest
+    name: Quick Validation
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Check Python files syntax
+      run: |
+        python3 --version
+        find . -name "*.py" -type f -not -path "./.git/*" -not -path "./PageIndex/*" | while read file; do
+          python3 -m py_compile "$file" && echo "✅ $file" || echo "❌ $file"
+        done
+      
+    - name: Check for merge conflicts
+      run: |
+        if grep -r "<<<<<<< HEAD" .; then
+          echo "❌ Merge conflict markers found!"
+          exit 1
+        else
+          echo "✅ No merge conflicts"
+        fi
+      
+    - name: Check Docker files
+      run: |
+        if [ -f "Dockerfile" ]; then
+          echo "✅ Dockerfile exists"
+          docker build --no-cache --target builder -t test . 2>&1 | head -20 || echo "⚠️ Docker build check (may fail without secrets)"
+        fi
+        if [ -f "docker-compose.yml" ]; then
+          echo "✅ docker-compose.yml exists"
+          docker compose config -q && echo "✅ docker-compose.yml is valid" || echo "❌ docker-compose.yml has errors"
+        fi
+      
+    - name: Check for secrets in code
+      run: |
+        echo "🔍 Checking for potential secrets..."
+        if grep -r -i "password\s*=\s*['\"][^'\"]*['\"]" --include="*.py" . || \
+           grep -r -i "api_key\s*=\s*['\"][^'\"]*['\"]" --include="*.py" . || \
+           grep -r -i "secret\s*=\s*['\"][^'\"]*['\"]" --include="*.py" .; then
+          echo "⚠️ Potential hardcoded secrets found! Please review."
+        else
+          echo "✅ No obvious hardcoded secrets found"
+        fi
+      continue-on-error: true
+      
+    - name: Summary
+      run: |
+        echo "================================================"
+        echo "✅ Quick check completed!"
+        echo "================================================"
+        echo "Branch: ${{ github.ref_name }}"
+        echo "Commit: ${{ github.sha }}"
+        echo "Author: ${{ github.actor }}"
+        echo "================================================"

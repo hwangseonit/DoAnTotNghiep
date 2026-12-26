@@ -1,0 +1,297 @@
+/* Tiện ích cho khách hàng: lưới thẻ ảnh, nền sáng có hình tròn mờ và lưới chấm, thẻ nâng nhẹ khi rê chuột. Màu nhấn theo từng thẻ (--cs-accent). */
+.cs-section {
+    position: relative;
+    overflow: hidden;
+    padding: 90px 0 100px;
+    background:
+        radial-gradient(circle at 12% 8%, rgba(245, 130, 32, 0.1), transparent 42%),
+        radial-gradient(circle at 92% 92%, rgba(14, 154, 167, 0.12), transparent 45%),
+        linear-gradient(180deg, #fff8f0 0%, #fff1e0 100%);
+}
+
+.cs-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(245, 130, 32, 0.12) 1.2px, transparent 1.2px);
+    background-size: 26px 26px;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 55%);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 55%);
+    pointer-events: none;
+}
+
+.cs-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgba(245, 130, 32, 0.16), rgba(14, 154, 167, 0.1));
+}
+
+.cs-orb-a {
+    width: 320px;
+    height: 320px;
+    top: -140px;
+    right: -90px;
+}
+
+.cs-orb-b {
+    width: 220px;
+    height: 220px;
+    bottom: -110px;
+    left: -70px;
+}
+
+.cs-section .container {
+    position: relative;
+    z-index: 1;
+}
+
+.cs-head {
+    max-width: 720px;
+    margin: 0 auto 52px;
+    text-align: center;
+}
+
+.cs-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(245, 130, 32, 0.1);
+    color: #d96d10;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.cs-head h2 {
+    margin: 16px 0 10px;
+    font-size: clamp(28px, 3.6vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #12304a;
+}
+
+.cs-head p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #51677b;
+}
+
+.cs-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 26px;
+}
+
+.cs-card {
+    --cs-accent: #f58220;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 22px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid rgba(18, 48, 74, 0.07);
+    box-shadow: 0 10px 28px rgba(18, 48, 74, 0.09);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cs-card::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: var(--cs-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+}
+
+.cs-card:hover,
+.cs-card:focus-visible {
+    transform: translateY(-8px);
+    box-shadow: 0 22px 44px rgba(18, 48, 74, 0.16);
+    color: inherit;
+}
+
+.cs-card:hover::after,
+.cs-card:focus-visible::after {
+    transform: scaleX(1);
+}
+
+.cs-card:focus-visible {
+    outline: 3px solid var(--cs-accent);
+    outline-offset: 3px;
+}
+
+.cs-media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+}
+
+.cs-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 28%;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.cs-card:hover .cs-media img {
+    transform: scale(1.07);
+}
+
+.cs-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 36, 58, 0) 55%, rgba(10, 36, 58, 0.35) 100%);
+}
+
+.cs-index {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    z-index: 1;
+    padding: 3px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--cs-accent);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+}
+
+.cs-badge {
+    position: absolute;
+    right: 18px;
+    bottom: -24px;
+    z-index: 2;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: var(--cs-accent);
+    color: #fff;
+    font-size: 24px;
+    border: 4px solid #fff;
+    box-shadow: 0 8px 18px rgba(18, 48, 74, 0.22);
+    transition: transform 0.3s ease;
+}
+
+.cs-card:hover .cs-badge {
+    transform: rotate(-6deg) scale(1.06);
+}
+
+.cs-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 34px 22px 24px;
+}
+
+.cs-body h3 {
+    margin: 0 0 10px;
+    font-size: 19px;
+    line-height: 1.35;
+    font-weight: 700;
+    color: #12304a;
+}
+
+.cs-body p {
+    margin: 0 0 18px;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: #55697c;
+}
+
+.cs-cta {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    color: var(--cs-accent);
+}
+
+.cs-cta i {
+    transition: transform 0.25s ease;
+}
+
+.cs-card:hover .cs-cta i {
+    transform: translateX(5px);
+}
+
+@media (max-width: 1199px) {
+    .cs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575px) {
+    .cs-section {
+        padding: 60px 0 70px;
+    }
+
+    .cs-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cs-card,
+    .cs-media img,
+    .cs-badge,
+    .cs-cta i,
+    .cs-card::after {
+        transition: none;
+    }
+}
+
+/* Giao diện tối */
+html[data-theme='dark'] .cs-section {
+    background:
+        radial-gradient(circle at 12% 8%, rgba(245, 130, 32, 0.18), transparent 42%),
+        linear-gradient(180deg, #0f1b26 0%, #0b141d 100%);
+}
+
+html[data-theme='dark'] .cs-section::before {
+    background-image: radial-gradient(rgba(255, 162, 77, 0.14) 1.2px, transparent 1.2px);
+}
+
+html[data-theme='dark'] .cs-head h2,
+html[data-theme='dark'] .cs-body h3 {
+    color: #fff1e0;
+}
+
+html[data-theme='dark'] .cs-head p,
+html[data-theme='dark'] .cs-body p {
+    color: #a9bccb;
+}
+
+html[data-theme='dark'] .cs-eyebrow {
+    background: rgba(255, 162, 77, 0.16);
+    color: #ffc38a;
+}
+
+html[data-theme='dark'] .cs-card {
+    background: #16242f;
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+}
+
+html[data-theme='dark'] .cs-badge {
+    border-color: #16242f;
+}

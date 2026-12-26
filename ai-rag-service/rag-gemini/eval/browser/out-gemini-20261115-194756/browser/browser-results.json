@@ -1,0 +1,60 @@
+{
+  "results": [
+    {
+      "id": "B1",
+      "name": "Chat: hỏi gói khám → thẻ gói gợi ý, giá dự kiến, giờ trống",
+      "result": "FAIL",
+      "detail": "chatbot trả thông báo lỗi LLM: Xin lỗi, tôi gặp sự cố khi xử lý câu hỏi. Vui lòng thử lại sau.Chọn Dịch Vụ💊Gói khám tổng quát nâng caoGói khám sức khỏe270.000đ (dự kiến)Chọn Giờ - Gói khám tổng quát nâng cao11/16Thứ 211/17Thứ 311/18Thứ 411/19Thứ 511/20Thứ 611/21Thứ 7⏰Giờ khám07:0007:3008:0013:0013:30 Giờ hiển thị để tham khảo, c"
+    },
+    {
+      "id": "B2",
+      "name": "Bấm nút → sang /goi-kham?goi=10, chưa có request đặt lịch nào",
+      "result": "PASS",
+      "detail": "/goi-kham?goi=10"
+    },
+    {
+      "id": "B3",
+      "name": "Trang Gói Khám: chọn sẵn đúng gói 10, giá LẤY LẠI từ backend (300.000, không phải 270.000 của chat)",
+      "result": "PASS",
+      "detail": "giá 300.000"
+    },
+    {
+      "id": "B4",
+      "name": "Giờ trống tải từ service-availability của gói 10 sau khi chuyển trang",
+      "result": "PASS",
+      "detail": "2 lần /api/packages, 1 lần service-availability sau khi chuyển trang"
+    },
+    {
+      "id": "B5",
+      "name": "Chưa có giờ chọn sẵn; chọn một giờ → có tóm tắt; DỪNG trước \"Xác nhận đặt lịch\"",
+      "result": "PASS",
+      "detail": "3 giờ trống; tóm tắt: Thứ 2, 16/11/2026 lúc 07:00 · 300.000 đ"
+    },
+    {
+      "id": "B6",
+      "name": "Backend giả không nhận POST /api/appointments nào (dừng trước xác nhận)",
+      "result": "PASS",
+      "detail": "22 request tổng, 0 POST /api/appointments"
+    },
+    {
+      "id": "B7",
+      "name": "Chat gợi ý gói; gói đóng bán trước khi bấm → trang báo tạm ngừng, không có form đặt",
+      "result": "PASS",
+      "detail": "báo tạm ngừng, không có nút xác nhận"
+    },
+    {
+      "id": "B8",
+      "name": "/goi-kham?goi=999 (gói không còn) → báo rõ, không chọn gói nào",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "id": "B9",
+      "name": "Lỗi JavaScript chưa bắt trong trang (exceptionThrown)",
+      "result": "PASS",
+      "detail": "0"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": []
+}

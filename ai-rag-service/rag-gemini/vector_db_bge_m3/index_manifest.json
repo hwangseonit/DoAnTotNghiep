@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-14T15:39:53+00:00",
+  "updated_at": "2026-11-14T15:39:53+00:00",
+  "embedding": {
+    "provider": "bge-m3",
+    "model": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "dimension": 1024,
+    "normalized": true,
+    "metric": "inner_product",
+    "max_seq_length": 512,
+    "device": "cpu",
+    "sentence_transformers": "6.3.0",
+    "torch": "2.15.0+cpu",
+    "weights_note": "trọng số nạp từ model.safetensors ở snapshot 9a0624b896d81da7492a910ffa53731274b6cf3d (bản chuyển safetensors của repo); cấu hình/tokenizer ở revision main nêu trên"
+  },
+  "index": {
+    "type": "IndexFlatIP",
+    "ntotal": 7465,
+    "dimension": 1024
+  },
+  "chunking": {
+    "size": 500,
+    "overlap": 50,
+    "min_alnum": 20,
+    "splitter": "RecursiveCharacterTextSplitter"
+  },
+  "pdf_folder": "medical_documents",
+  "pdfs": [
+    {
+      "file": "benh-ho-hap-20124235-qd-byt-281362.pdf",
+      "stem": "benh-ho-hap-20124235-qd-byt-281362",
+      "size_bytes": 1726643,
+      "pages_total": 229,
+      "pages_with_text": 229,
+      "pages_without_text": [],
+      "chunks": 925,
+      "chars": 386405,
+      "dropped_short_chunks": 2,
+      "sha256": "5d4dacf4d2b7343274f53e712d3d94ac9d235d3a8db3bc4fa62651d4bcab4f06",
+      "status": "indexed"
+    },
+    {
+      "file": "DaiThaoDuong_BYT.pdf",
+      "stem": "DaiThaoDuong_BYT",
+      "size_bytes": 1541503,
+      "pages_total": 43,
+      "pages_with_text": 43,
+      "pages_without_text": [],
+      "chunks": 176,
+      "chars": 75727,
+      "dropped_short_chunks": 1,
+      "sha256": "f712ca15a65ad764d224aaedd3ebe472a6214418635257625353a4081174db7f",
+      "status": "indexed"
+    },
+    {
+      "file": "HD__Phoi_tac_nghen_man_tinh_2023final_signed_e5721.pdf",
+      "stem": "HD__Phoi_tac_nghen_man_tinh_2023final_signed_e5721",
+      "size_bytes": 2119071,
+      "pages_total": 87,
+      "pages_with_text": 87,
+      "pages_without_text": [],
+      "chunks": 389,
+      "chars": 162726,
+      "dropped_short_chunks": 0,
+      "sha256": "16816ec28c98697578e00524f32e35a663316e230d1d8451bb97a68fd4b60f5a",
+      "status": "indexed"
+    },
+    {
+      "file": "HD_chan_doan__dieu_tri_benh_than_man_va_mot_so_benh_ly_than__2024.pdf",
+      "stem": "HD_chan_doan__dieu_tri_benh_than_man_va_mot_so_benh_ly_than__2024",
+      "size_bytes": 3619160,
+      "pages_total": 192,
+      "pages_with_text": 192,
+      "pages_without_text": [],
+      "chunks": 936,
+      "chars": 398456,
+      "dropped_short_chunks": 0,
+      "sha256": "ecd28e39b92763a51fbf131234cc6e0b6d7c973fec560cbfb314f9a33d36ee52",
+      "status": "indexed"
+    },
+    {
+      "file": "HDĐT-CoXuongKhop-BYT.pdf",
+      "stem": "HDĐT-CoXuongKhop-BYT",
+      "size_bytes": 1368370,
+      "pages_total": 218,
+      "pages_with_text": 218,
+      "pages_without_text": [],
+      "chunks": 1012,
+      "chars": 427564,
+      "dropped_short_chunks": 3,
+      "sha256": "5847e62a90a0de9591d64e9211d8b7b0a7a6d562cf93baf16a38175f85f162d1",
+      "status": "indexed"
+    },
+    {
+      "file": "Huong-dan-chan-doan-dieu-tri-Da-lieu.pdf",
+      "stem": "Huong-dan-chan-doan-dieu-tri-Da-lieu",
+      "size_bytes": 2551345,
+      "pages_total": 330,
+      "pages_with_text": 330,
+      "pages_without_text": [],
+      "chunks": 1256,
+      "chars": 518041,
+      "dropped_short_chunks": 3,
+      "sha256": "ea97f1b03e92402d1c6e910310f691a4042e5417993d604f463eae3b19f5e84f",
+      "status": "indexed"
+    },
+    {
+      "file": "huong_dan_chan_doan_dieu_tri_tang_huyet_ap.pdf",
+      "stem": "huong_dan_chan_doan_dieu_tri_tang_huyet_ap",
+      "size_bytes": 536066,
+      "pages_total": 19,
+      "pages_with_text": 18,
+      "pages_without_text": [
+        16
+      ],
+      "chunks": 57,
+      "chars": 22865,
+      "dropped_short_chunks": 0,
+      "sha256": "b4b84c7307c69b5a0da0f0e52824119047a95cb39f98fcb97a5e37ee035f3393",
+      "status": "indexed"
+    },
+    {
+      "file": "HuongDanBenhThuongGap_BYT.pdf",
+      "stem": "HuongDanBenhThuongGap_BYT",
+      "size_bytes": 5510983,
+      "pages_total": 408,
+      "pages_with_text": 399,
+      "pages_without_text": [
+        1,
+        2,
+        4,
+        6,
+        8,
+        12,
+        130,
+        170,
+        407
+      ],
+      "chunks": 1640,
+      "chars": 687602,
+      "dropped_short_chunks": 9,
+      "sha256": "6bfc959cf7aaec74febfcbbc8f0e6607f88c82ab3db01f5680f9bb2bbfef2610",
+      "status": "indexed"
+    },
+    {
+      "file": "Phong_Ngua_Nhiem_Khuan_Vet_Mo_BYT.pdf",
+      "stem": "Phong_Ngua_Nhiem_Khuan_Vet_Mo_BYT",
+      "size_bytes": 487261,
+      "pages_total": 20,
+      "pages_with_text": 20,
+      "pages_without_text": [],
+      "chunks": 102,
+      "chars": 42920,
+      "dropped_short_chunks": 0,
+      "sha256": "245f0b6d0ebff66474348918c547b850d201f9016af2418555a6b1de3473fc0a",
+      "status": "indexed"
+    },
+    {
+      "file": "TAI-LIEU-CAP-CUU.pdf",
+      "stem": "TAI-LIEU-CAP-CUU",
+      "size_bytes": 2182318,
+      "pages_total": 148,
+      "pages_with_text": 147,
+      "pages_without_text": [
+        5
+      ],
+      "chunks": 510,
+      "chars": 207920,
+      "dropped_short_chunks": 2,
+      "sha256": "0d2714ee654b5c4e63b103093fa1a0f35493476b723ece4dcaa542eaf2214e50",
+      "status": "indexed"
+    },
+    {
+      "file": "TangHuyetAp_BYT.pdf",
+      "stem": "TangHuyetAp_BYT",
+      "size_bytes": 679052,
+      "pages_total": 2,
+      "pages_with_text": 1,
+      "pages_without_text": [
+        2
+      ],
+      "chunks": 4,
+      "chars": 1621,
+      "dropped_short_chunks": 0,
+      "sha256": "9c1ca50638cd5b84ee8f850b92f3fa5da21a534fbaef632f43057fe99a7a5f89",
+      "status": "indexed"
+    },
+    {
+      "file": "Tim_BYT.pdf",
+      "stem": "Tim_BYT",
+      "size_bytes": 1157214,
+      "pages_total": 26,
+      "pages_with_text": 26,
+      "pages_without_text": [],
+      "chunks": 109,
+      "chars": 44998,
+      "dropped_short_chunks": 0,
+      "sha256": "862cf635db7ada45d3f37684d26ea0884f25e06f8d681e4d16e83e041ac88863",
+      "status": "indexed"
+    },
+    {
+      "file": "Truyen-nhiem-1.pdf",
+      "stem": "Truyen-nhiem-1",
+      "size_bytes": 535378,
+      "pages_total": 86,
+      "pages_with_text": 86,
+      "pages_without_text": [],
+      "chunks": 349,
+      "chars": 146733,
+      "dropped_short_chunks": 5,
+      "sha256": "541e140fccfa32695c5ccced6fa64f027cdbba8e1911a231d0de6c4561a11c39",
+      "status": "indexed"
+    }
+  ],
+  "totals": {
+    "pdfs": 13,
+    "pages_total": 1808,
+    "pages_with_text": 1796,
+    "chunks": 7465
+  },
+  "pdfs_without_chunks": [],
+  "build": {
+    "reused_pdfs": 0,
+    "indexed_pdfs": 13,
+    "seconds": 2232.5,
+    "python": "3.11.9",
+    "note": "revision và weights_note được bổ sung sau khi dựng (lần dựng đầu chưa đọc được revision); không đổi vector"
+  }
+}

@@ -1,0 +1,236 @@
+.departments-section {
+    padding: 80px 0;
+    background: #ffffff;
+}
+
+.departments-section .section-header {
+    text-align: left;
+    margin-bottom: 50px;
+}
+
+.departments-section .section-header h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2c3e50;
+    position: relative;
+    padding-bottom: 15px;
+    letter-spacing: -0.5px;
+    text-transform: capitalize;
+}
+
+.departments-section .section-header h2::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #f58220 0%, #00a651 100%);
+    border-radius: 2px;
+}
+
+/* Kiểu vòng tròn viền cam: nhãn dưới vòng tròn; rê chuột hiện biểu tượng nhỏ trực quan của khoa */
+.departments-grid {
+    --dept-orange: #f58220;
+    --dept-orange-soft: #fff3e8;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 36px 16px;
+}
+
+.department-item,
+.department-item.highlight {
+    position: relative;
+    background: transparent;
+    padding: 0;
+    border: none;
+    min-height: 0;
+    text-align: center;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    transition: transform 0.3s ease;
+}
+
+.department-item:hover,
+.department-item.highlight:hover {
+    background: transparent;
+    transform: translateY(-4px);
+    box-shadow: none;
+    z-index: 1;
+}
+
+.department-icon {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    border: 2px solid var(--dept-orange);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    background: #ffffff;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, border-width 0.3s ease;
+}
+
+.department-icon i {
+    font-size: 38px;
+    color: var(--dept-orange);
+    transition: opacity 0.25s ease, transform 0.3s ease;
+}
+
+.department-hover-img {
+    position: absolute;
+    inset: 6px;
+    width: calc(100% - 12px);
+    height: calc(100% - 12px);
+    object-fit: contain;
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+}
+
+.department-item:hover .department-icon,
+.department-item:focus-visible .department-icon {
+    background: var(--dept-orange-soft);
+    border-width: 3px;
+    box-shadow: 0 6px 18px rgba(245, 130, 32, 0.35);
+}
+
+.department-item:hover .department-icon i,
+.department-item:focus-visible .department-icon i {
+    color: var(--dept-orange);
+    opacity: 0;
+    transform: scale(0.6);
+}
+
+.department-item:hover .department-hover-img,
+.department-item:focus-visible .department-hover-img {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.department-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1a2b49;
+    line-height: 1.4;
+    margin: 0;
+    transition: color 0.3s ease;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 150px;
+}
+
+.department-item:hover .department-name {
+    color: var(--dept-orange);
+}
+
+/* Mũi tên cũ của ô nổi bật không còn dùng trong kiểu vòng tròn */
+.department-arrow {
+    display: none;
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+    .departments-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+@media (max-width: 1200px) {
+    .departments-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 992px) {
+    .departments-section {
+        padding: 60px 0;
+    }
+
+    .departments-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .departments-section {
+        padding: 50px 0;
+    }
+
+    .departments-section .section-header h2 {
+        font-size: 26px;
+    }
+
+    .departments-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px 10px;
+    }
+
+    .department-icon {
+        width: 80px;
+        height: 80px;
+    }
+
+    .department-icon i {
+        font-size: 32px;
+    }
+
+    .department-name {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 576px) {
+    .departments-section {
+        padding: 40px 0;
+    }
+
+    .departments-section .section-header {
+        margin-bottom: 30px;
+    }
+
+    .departments-section .section-header h2 {
+        font-size: 22px;
+    }
+
+    .departments-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Biểu tượng SVG cho khoa không có trong Font Awesome Free (Khoa ngoại, Tiêu hóa): Healthicons, CC0.
+   Tô bằng mask theo màu chữ nên cùng màu xanh, cùng cỡ 48px và đổi màu/phóng khi rê chuột như các biểu tượng khác. */
+.department-icon i.dept-svg-icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    background-color: currentColor;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+
+.department-icon i.dept-svg-surgery {
+    -webkit-mask-image: url('../../assets/icons/departments/general-surgery.svg');
+    mask-image: url('../../assets/icons/departments/general-surgery.svg');
+}
+
+.department-icon i.dept-svg-stomach {
+    -webkit-mask-image: url('../../assets/icons/departments/gastroenterology.svg');
+    mask-image: url('../../assets/icons/departments/gastroenterology.svg');
+}
+

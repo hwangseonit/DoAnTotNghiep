@@ -1,0 +1,60 @@
+{
+  "results": [
+    {
+      "id": "B1",
+      "name": "Chat: hỏi gói khám → thẻ gói gợi ý, giá dự kiến, giờ trống",
+      "result": "PASS",
+      "detail": "5 ô giờ; nút \"Mở trang Gói khám để đặt\"; trả lời: «Về Gói khám tổng quát nâng cao mà bạn đang quan tâm, đây là dịch vụ rất phù hợp giúp bạn kiểm tra và đánh giá tổng quan tình trạng sức khỏe hiện tại với chi phí ưu đãi là 270,000 VNĐ. Bạn có thể xem giờ còn trống bên dưới và bấm \"Mở màn đặt lịch\" để chọn giờ và đặt nhé! Ngoài ra, để tôi có thể hỗ tr»"
+    },
+    {
+      "id": "B2",
+      "name": "Bấm nút → sang /goi-kham?goi=10, chưa có request đặt lịch nào",
+      "result": "PASS",
+      "detail": "/goi-kham?goi=10"
+    },
+    {
+      "id": "B3",
+      "name": "Trang Gói Khám: chọn sẵn đúng gói 10, giá LẤY LẠI từ backend (300.000, không phải 270.000 của chat)",
+      "result": "PASS",
+      "detail": "giá 300.000"
+    },
+    {
+      "id": "B4",
+      "name": "Giờ trống tải từ service-availability của gói 10 sau khi chuyển trang",
+      "result": "PASS",
+      "detail": "2 lần /api/packages, 1 lần service-availability sau khi chuyển trang"
+    },
+    {
+      "id": "B5",
+      "name": "Chưa có giờ chọn sẵn; chọn một giờ → có tóm tắt; DỪNG trước \"Xác nhận đặt lịch\"",
+      "result": "PASS",
+      "detail": "3 giờ trống; tóm tắt: Thứ 2, 16/11/2026 lúc 07:00 · 300.000 đ"
+    },
+    {
+      "id": "B6",
+      "name": "Backend giả không nhận POST /api/appointments nào (dừng trước xác nhận)",
+      "result": "PASS",
+      "detail": "22 request tổng, 0 POST /api/appointments"
+    },
+    {
+      "id": "B7",
+      "name": "Chat gợi ý gói; gói đóng bán trước khi bấm → trang báo tạm ngừng, không có form đặt",
+      "result": "PASS",
+      "detail": "báo tạm ngừng, không có nút xác nhận"
+    },
+    {
+      "id": "B8",
+      "name": "/goi-kham?goi=999 (gói không còn) → báo rõ, không chọn gói nào",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "id": "B9",
+      "name": "Lỗi JavaScript chưa bắt trong trang (exceptionThrown)",
+      "result": "PASS",
+      "detail": "0"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": []
+}
